@@ -1,4 +1,4 @@
-import { SALE, giftActive, giftLine, salePrice } from "@/lib/sale";
+import { SALE, salePrice } from "@/lib/sale";
 import { fmt } from "@/lib/products";
 
 /** Whole dollars, rounded down ($103, not $103.20): for cards and banners. Exact cents stay in the cart and checkout. */
@@ -27,11 +27,5 @@ export function SaleTag({ className = "" }: { className?: string }) {
 }
 
 /** The one-line explanation under a sale price on product pages. */
-export function SaleNote() {
-  if (!SALE.active) return null;
-  return (
-    <p className="fine sale-note">
-      {SALE.name}: {SALE.percent}% off, applied automatically at checkout.{giftActive() && " " + giftLine()}
-    </p>
-  );
-}
+/** The sale line under a product price, with the end date (client component). */
+export { SaleNote } from "@/components/sale-note";

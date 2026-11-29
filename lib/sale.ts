@@ -4,7 +4,8 @@
  *
  * The discount itself is an automatic Shopify discount (20% off sitewide, mattresses included); it is applied at
  * checkout, not by this code. These values only decide what the site shows, so keep `percent` equal to Shopify's.
- * Deliberately no end date, countdown or scarcity wording anywhere on the site.
+ * The end date shows as a plain line (saleEndWords) in the top bar and product sale notes; the live countdown is only
+ * in the homepage offer band, in the final 72 hours. No scarcity wording beyond the real end date.
  */
 import { MATTRESS } from "@/lib/mattress";
 import { FURNITURE_DELIVERY_PRICE } from "@/lib/products";
@@ -100,6 +101,26 @@ export const countdownFrom = () => (SALE.endsAt ? Date.parse(SALE.endsAt) - 72 *
 /** "Ends Dec 1" (Pacific), or "" with no end date set. */
 export const saleEndShort = () =>
   SALE.endsAt ? "Ends " + new Date(SALE.endsAt).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Los_Angeles" }) : "";
+
+/**
+ * The sale's end in words, in Pacific time (Tessa, Nov 29): "Ends tonight, 11:59pm PT" on the last day, "Ends
+ * Tuesday, 11:59pm PT" in the final week, otherwise "Ends Dec 1". `short` is the phone bar's version ("Ends Tue",
+ * "Ends tonight"). "" with no end date or once it has passed. A plain line, no ticking clock.
+ */
+export function saleEndWords(now: number, short = false) {
+  if (!SALE.endsAt) return "";
+  const end = Date.parse(SALE.endsAt);
+  if (now >= end) return "";
+  const tz = "America/Los_Angeles";
+  const day = (t: number) => new Date(t).toLocaleDateString("en-US", { timeZone: tz });
+  const at = new Date(end).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz }).replace(" ", "").toLowerCase() + " PT";
+  if (day(now) === day(end)) return short ? "Ends tonight" : `Ends tonight, ${at}`;
+  if (end - now < 6 * 86_400_000) {
+    const wd = new Date(end).toLocaleDateString("en-US", { weekday: short ? "short" : "long", timeZone: tz });
+    return short ? `Ends ${wd}` : `Ends ${wd}, ${at}`;
+  }
+  return saleEndShort();
+}
 
 /** "Ends Mon, Dec 1" (in Pacific time), or "" with no end date set. */
 export const saleEndLabel = () =>
