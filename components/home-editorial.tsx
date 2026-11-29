@@ -81,7 +81,18 @@ function Card({ it, sizes = "(max-width: 860px) 62vw, 300px" }: { it: Pick; size
 
 /* ---------- Black Friday favorites, straight under the offer band ---------- */
 
-const FAVORITES = picks([furniture("marlowe"), ASHBURY("mattress-room-flax-clean"), furniture("cotswold"), PILLOW, furniture("pembroke"), DOG]);
+/** Over the holidays (through Jan 4) every favorite shows a holiday photo (Tessa, Nov 29). */
+const favorites = () => {
+  if (!holidayActive()) return picks([furniture("marlowe"), ASHBURY("mattress-room-flax-clean"), furniture("cotswold"), PILLOW, furniture("pembroke"), DOG]);
+  return picks([
+    furniture("marlowe", "holiday-marlowe-tree"),
+    ASHBURY("holiday-suite-flax"),
+    furniture("cotswold", "holiday-cotswold"),
+    { ...PILLOW, photo: "holiday-pillows-bow" },
+    furniture("pembroke", "holiday-pembroke"),
+    { ...DOG, photo: "holiday-dog-bed-tree" },
+  ]);
+};
 
 export function Favorites() {
   const rail = useRef<HTMLUListElement>(null);
@@ -99,7 +110,7 @@ export function Favorites() {
           <button type="button" aria-label="Next" onClick={() => go(1)}>→</button>
         </div>
       </div>
-      <ul className="he-rail" ref={rail}>{FAVORITES.map((it) => <Card key={it.key} it={it} />)}</ul>
+      <ul className="he-rail" ref={rail}>{favorites().map((it) => <Card key={it.key} it={it} />)}</ul>
       <div className="wrap"><Link href={SALE.path} className="ulink">Shop all {SALE.name} →</Link></div>
     </section>
   );

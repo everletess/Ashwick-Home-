@@ -212,6 +212,10 @@ import holidayPillowsGift from "@/assets/photos/holiday-pillows-gift.jpg";
 import holidayMarloweDusk from "@/assets/photos/holiday-marlowe-dusk.jpg";
 import holidayCotswoldChair from "@/assets/photos/holiday-cotswold-chair.jpg";
 import holidayDogBedSorrel from "@/assets/photos/holiday-dog-bed-sorrel.jpg";
+// Favorites rail over the holidays (Tessa, Nov 29): pillows tied with a velvet bow, the Sorrel dog bed by the tree, the Marlowe by the tree.
+import holidayPillowsBow from "@/assets/photos/holiday-pillows-bow.jpg";
+import holidayDogBedTree from "@/assets/photos/holiday-dog-bed-tree.jpg";
+import holidayMarloweTree from "@/assets/photos/holiday-marlowe-tree.jpg";
 import holidaySuite from "@/assets/photos/holiday-suite.jpg";
 import holidaySuiteFleece from "@/assets/photos/holiday-suite-fleece.jpg";
 import holidaySuiteFlint from "@/assets/photos/holiday-suite-flint.jpg";
@@ -460,6 +464,9 @@ export const PHOTOS = {
   "holiday-marlowe-dusk": holidayMarloweDusk,
   "holiday-cotswold-chair": holidayCotswoldChair,
   "holiday-dog-bed-sorrel": holidayDogBedSorrel,
+  "holiday-pillows-bow": holidayPillowsBow,
+  "holiday-dog-bed-tree": holidayDogBedTree,
+  "holiday-marlowe-tree": holidayMarloweTree,
   "holiday-suite": holidaySuite,
   "holiday-suite-fleece": holidaySuiteFleece,
   "holiday-suite-flint": holidaySuiteFlint,
