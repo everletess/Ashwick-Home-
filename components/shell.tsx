@@ -20,7 +20,7 @@ function useScrollLock(locked: boolean) {
 import { pillowCount, pillowSetSave, pillowSetUnit } from "@/lib/pillow-sets";
 import { PILLOW_ID } from "@/lib/pillow";
 import { bundleIdOf, useCart, type CartLine, CartNoticeBox, unitTotal } from "@/components/cart";
-import { BUNDLE_CONFIG, NO_WAS_PRICE, SLEEP_SUITE, SLEEP_SUITE_BEDDING_NAME, bundleColorOf, bundlePhotoFor, bundleTitleFor, SALE, bundlePrice, deliveryFor, isFurnitureLine, orderDelivery, salePrice, GIFT, giftActive, giftCounts, defaultGiftCover, type GiftCover } from "@/lib/sale";
+import { BUNDLE_CONFIG, NO_WAS_PRICE, SLEEP_SUITE, SLEEP_SUITE_BEDDING_NAME, bundleColorOf, bundlePhotoFor, bundleTitleFor, SALE, bundlePrice, deliveryFor, isFurnitureLine, orderDelivery, salePrice, GIFT, giftActive, giftCounts, defaultGiftCover, saleEndWords, type GiftCover } from "@/lib/sale";
 import { STUDIO_EMAIL, STUDIO_PHONE } from "@/lib/site";
 import { PRODUCTS } from "@/lib/products";
 import type { PhotoKey } from "@/lib/photos";
@@ -285,7 +285,7 @@ const SALE_BAR_KEY = "ashwick-sale-bar-dismissed";
  */
 export function AnnouncementBar() {
   // Re-renders every 30 seconds, so the countdown moves and the bar switches back the moment the sale ends.
-  useNow();
+  const now = useNow();
   const [offer, setOffer] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   useEffect(() => {
@@ -321,7 +321,9 @@ export function AnnouncementBar() {
     return (
       <div className="announce announce-sale">
         <Link href={SALE.path} className="announce-link">
-          <span>{SALE.name} · {SALE.percent}% off everything</span>
+          {/* The end date appears once the clock has started in the browser, so server and first paint agree. */}
+          <span className="announce-long">{SALE.name} · {SALE.percent}% off everything{now != null && saleEndWords(now) && ` · ${saleEndWords(now)}`}</span>
+          <span className="announce-short">{SALE.percent}% off everything{now != null && saleEndWords(now, true) && ` · ${saleEndWords(now, true)}`}</span>
         </Link>
         <button
           type="button"
