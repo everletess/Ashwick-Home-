@@ -77,8 +77,8 @@ export const NOOK: DogBed = {
   tagline: "A curved bolster to curl up in.",
   comingSoon: false,
   sizes: [
-    { id: "medium", label: "Medium", dims: '36" × 28"', price: 369 },
-    { id: "large", label: "Large", dims: '46" × 36"', price: 449 },
+    { id: "medium", label: "Medium", dims: '36" × 28"', price: 469 },
+    { id: "large", label: "Large", dims: '46" × 36"', price: 549 },
   ],
   headline: "Their plans for the winter.",
   lede: "A deep, curved bolster bed in a soft textured weave, for the dog who likes to curl up. Handmade to order in the USA, with a cover you can machine wash.",
