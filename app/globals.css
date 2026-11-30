@@ -2507,3 +2507,18 @@ button.chip{cursor:pointer}
 @media (max-width:860px){.gx-hero-img{object-position:60% 50%}}
 .gx-help{padding:64px var(--gut) 88px;text-align:center}
 .gx-help p{margin:0 auto 16px;font:300 18px/1.55 var(--sans);max-width:46ch}
+
+/* ---- Hold your price (lib/hold.ts): a second link in the sale bar, and a line under Check out. ---- */
+.announce-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap}
+.announce-row .announce-link{padding-right:0}
+.announce-hold{display:block;padding:11px 44px 11px 0;color:var(--alabaster)}
+.announce-hold::before{content:"·";margin:0 .9em}
+.announce-hold span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.announce-hold:hover{color:var(--oat)}
+.hold-line{text-align:center;margin-top:10px}
+@media (max-width:640px){
+  .announce-row{flex-direction:column}
+  .announce-row .announce-link{padding:10px 44px 2px;min-height:0}
+  .announce-hold{padding:2px 44px 10px}
+  .announce-hold::before{content:none}
+}
