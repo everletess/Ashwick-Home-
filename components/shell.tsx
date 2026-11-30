@@ -20,6 +20,7 @@ function useScrollLock(locked: boolean) {
 import { pillowCount, pillowSetSave, pillowSetUnit } from "@/lib/pillow-sets";
 import { PILLOW_ID } from "@/lib/pillow";
 import { bundleIdOf, useCart, type CartLine, CartNoticeBox, unitTotal } from "@/components/cart";
+import { HOLD } from "@/lib/hold";
 import { BUNDLE_CONFIG, NO_WAS_PRICE, SLEEP_SUITE, SLEEP_SUITE_BEDDING_NAME, bundleColorOf, bundlePhotoFor, bundleTitleFor, SALE, bundlePrice, deliveryFor, isFurnitureLine, orderDelivery, salePrice, GIFT, giftActive, giftCounts, defaultGiftCover, saleEndWords, type GiftCover } from "@/lib/sale";
 import { STUDIO_EMAIL, STUDIO_PHONE } from "@/lib/site";
 import { PRODUCTS } from "@/lib/products";
@@ -320,11 +321,19 @@ export function AnnouncementBar() {
     if (dismissed) return null;
     return (
       <div className="announce announce-sale">
-        <Link href={SALE.path} className="announce-link">
-          {/* The end date appears once the clock has started in the browser, so server and first paint agree. */}
-          <span className="announce-long">{SALE.name} · {SALE.percent}% off everything{now != null && saleEndWords(now) && ` · ${saleEndWords(now)}`}</span>
-          <span className="announce-short">{SALE.percent}% off everything{now != null && saleEndWords(now, true) && ` · ${saleEndWords(now, true)}`}</span>
-        </Link>
+        <div className="announce-row">
+          <Link href={SALE.path} className="announce-link">
+            {/* The end date appears once the clock has started in the browser, so server and first paint agree. */}
+            <span className="announce-long">{SALE.name} · {SALE.percent}% off everything{now != null && saleEndWords(now) && ` · ${saleEndWords(now)}`}</span>
+            <span className="announce-short">{SALE.percent}% off everything{now != null && saleEndWords(now, true) && ` · ${saleEndWords(now, true)}`}</span>
+          </Link>
+          {HOLD.active && (
+            <Link href={HOLD.path} className="announce-hold">
+              <span className="announce-long">Not ready? Hold your price</span>
+              <span className="announce-short">Hold your price</span>
+            </Link>
+          )}
+        </div>
         <button
           type="button"
           className="announce-x"
@@ -711,6 +720,11 @@ export function CartDrawer({ page = false }: { page?: boolean }) {
             <button className="btn full" onClick={checkout} disabled={checking}>
               {checking ? "Redirecting…" : "Check out"}
             </button>
+            {HOLD.active && (
+              <p className="fine hold-line">
+                Not ready to decide? <Link href={HOLD.path} onClick={close} className="inl">Hold your {SALE.percent}% for {HOLD.days} days</Link>
+              </p>
+            )}
           </div>
         )}
       </aside>

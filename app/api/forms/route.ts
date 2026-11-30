@@ -11,6 +11,7 @@ const FORMS = {
   custom: "Customization request",
   swatches: "Swatch request",
   "price-request": "Price request",
+  "hold-price": "Hold my price",
 } as const;
 type FormName = keyof typeof FORMS;
 
@@ -52,7 +53,11 @@ export async function POST(req: Request) {
   if (data.get("_gotcha")) return Response.json({ ok: true });
 
   const email = String(data.get("email") ?? "").trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, "Please enter a valid email address.");
+  // "Hold my price" asks for a phone number (the studio texts back); email is optional there and required everywhere else.
+  const phoneOnly = form === "hold-price";
+  if ((email || !phoneOnly) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, "Please enter a valid email address.");
+  const phone = String(data.get("phone") ?? "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  if (phoneOnly && phone.length !== 10) return fail(400, "Please enter a 10-digit US phone number.");
 
   const lines: string[] = [];
   const attachments: { filename: string; content: string }[] = [];
@@ -81,8 +86,9 @@ export async function POST(req: Request) {
     body: JSON.stringify({
       from: FROM,
       to: [TO],
-      reply_to: email,
-      subject: `${FORMS[form]}${who ? ` from ${who}` : ""}`,
+      reply_to: email || undefined,
+      // The phone goes in the subject so the studio can text back straight from the notification.
+      subject: `${FORMS[form]}${who ? ` from ${who}` : ""}${phoneOnly ? ` · ${phone.replace(/(\d{3})(\d{3})(\d{4})/, "($1) $2-$3")}` : ""}`,
       text: `${FORMS[form]} from ashwickhome.com\n\n${lines.join("\n")}`,
       attachments: attachments.length ? attachments : undefined,
     }),

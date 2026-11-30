@@ -12,7 +12,7 @@ import { subscribeEmail } from "@/lib/subscribe";
 export { STUDIO_EMAIL };
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // matches the limit in app/api/forms/route.ts
 
-type FormName = "newsletter" | "bespoke" | "trade" | "hospitality" | "custom" | "swatches" | "price-request";
+type FormName = "newsletter" | "bespoke" | "trade" | "hospitality" | "custom" | "swatches" | "price-request" | "hold-price";
 type Status = "idle" | "sending" | "sent" | "error";
 
 /** Submit state for one form. `validate` can veto the send (and should report why). */
@@ -56,7 +56,7 @@ export function FormError({ message }: { message: string }) {
   return message ? <p className="form-error full" role="alert">{message}</p> : null;
 }
 
-function ThankYou({ children }: { children: React.ReactNode }) {
+export function ThankYou({ children }: { children: React.ReactNode }) {
   return (
     <div className="trade-done" role="status">
       <h3 className="proc-h">Thank you.</h3>
