@@ -18,7 +18,7 @@ import {
   PILLOW_STORY, PILLOW_TRY_TWO, bestForText, pillowFromPrice, pillowPrice, type SleepPosition,
 } from "@/lib/pillow";
 import { fmt } from "@/lib/products";
-import { GIFT, SALE, SLEEP_SUITE, giftActive, pillowSizeNameFor, salePrice } from "@/lib/sale";
+import { GIFT, SALE, SLEEP_SUITE, giftActive, giftEndDay, pillowSizeNameFor, salePrice } from "@/lib/sale";
 import { useNow } from "@/components/bf-push";
 import { GIFTS_PATH, holidayActive, holidayNote } from "@/lib/holiday";
 
@@ -124,7 +124,7 @@ export function PillowHero() {
           <p className="pl-hero-sub">Three natural fills, handmade to order in the USA, in a removable organic cotton cover.</p>
           {now != null && giftActive(now) && (
             <p className="pl-hero-gift">
-              <strong>{SALE.name}:</strong> two free organic cotton pillows when you spend ${GIFT.threshold.toLocaleString("en-US")}+ on furniture or a mattress, through Dec 1.{" "}
+              <strong>{SALE.name}:</strong> two free organic cotton pillows when you spend ${GIFT.threshold.toLocaleString("en-US")}+ on furniture or a mattress, through {giftEndDay()}.{" "}
               <Link href={SALE.path}>See the offer</Link>
             </p>
           )}
