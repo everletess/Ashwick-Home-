@@ -21,7 +21,7 @@ import { pillowCount, pillowSetSave, pillowSetUnit } from "@/lib/pillow-sets";
 import { PILLOW_ID } from "@/lib/pillow";
 import { bundleIdOf, useCart, type CartLine, CartNoticeBox, unitTotal } from "@/components/cart";
 import { HOLD } from "@/lib/hold";
-import { BUNDLE_CONFIG, NO_WAS_PRICE, SLEEP_SUITE, SLEEP_SUITE_BEDDING_NAME, bundleColorOf, bundlePhotoFor, bundleTitleFor, SALE, bundlePrice, deliveryFor, isFurnitureLine, orderDelivery, salePrice, GIFT, giftActive, giftCounts, defaultGiftCover, saleEndWords, type GiftCover } from "@/lib/sale";
+import { BUNDLE_CONFIG, NO_WAS_PRICE, SLEEP_SUITE, SLEEP_SUITE_BEDDING_NAME, bundleColorOf, bundlePhotoFor, bundleTitleFor, SALE, bundlePrice, deliveryFor, isFurnitureLine, orderDelivery, salePrice, GIFT, giftActive, giftCounts, defaultGiftCover, saleEndWords, giftEndDay, type GiftCover } from "@/lib/sale";
 import { STUDIO_EMAIL, STUDIO_PHONE } from "@/lib/site";
 import { PRODUCTS } from "@/lib/products";
 import type { PhotoKey } from "@/lib/photos";
@@ -204,7 +204,7 @@ function giftNote(items: CartLine[]) {
   if (!giftActive() || !items.length || giftEarned(items)) return "";
   const basis = giftBasis(items);
   const more = Math.ceil(GIFT.threshold - basis);
-  return basis > 0 ? `Spend $${more.toLocaleString("en-US")} more for ${GIFT.phrase}, through Dec 1. ` : "";
+  return basis > 0 ? `Spend $${more.toLocaleString("en-US")} more for ${GIFT.phrase}, through ${giftEndDay()}. ` : "";
 }
 
 /** Once the order qualifies: the two free pillows, with the cover color to choose (starts on the mattress color). */
@@ -324,7 +324,7 @@ export function AnnouncementBar() {
         <div className="announce-row">
           <Link href={SALE.path} className="announce-link">
             {/* The end date appears once the clock has started in the browser, so server and first paint agree. */}
-            <span className="announce-long">{SALE.name} · {SALE.percent}% off everything{now != null && saleEndWords(now) && ` · ${saleEndWords(now)}`}</span>
+            <span className="announce-long">{SALE.name}{SALE.extended ? ", extended" : ""} · {SALE.percent}% off everything{now != null && saleEndWords(now) && ` · ${saleEndWords(now)}`}</span>
             <span className="announce-short">{SALE.percent}% off everything{now != null && saleEndWords(now, true) && ` · ${saleEndWords(now, true)}`}</span>
           </Link>
           {HOLD.active && (

@@ -7,7 +7,6 @@
 import { SALE } from "@/lib/sale";
 
 const DAYS = 7;
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const HOLD = {
   days: DAYS,
@@ -17,8 +16,6 @@ export const HOLD = {
     return SALE.active;
   },
   /** "December 8": the last day a held price is honored, in Pacific time. */
-  get untilWords() {
-    if (!SALE.endsAt) return null;
-    return new Date(Date.parse(SALE.endsAt) + DAYS * DAY_MS).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/Los_Angeles" });
-  },
+  /** Held prices are honored through Tue Dec 8 (Tessa, Dec 1 2026: kept at Dec 8 when the sale was extended to Dec 2). */
+  untilWords: "December 8" as string | null,
 };

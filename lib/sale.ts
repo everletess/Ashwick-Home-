@@ -40,13 +40,16 @@ export const BUNDLE_COVER_BY_MATTRESS_COLOR: Record<string, string> = { natural:
  * runs with no countdown. Once it passes, `active` turns false on its own: the server pages regenerate within five
  * minutes (revalidate in app/layout.tsx) and the bar, hero and countdown switch in the browser at the second.
  */
-const SALE_ENDS_AT: string | null = "2026-12-01T23:59:59-08:00";
+// Extended one day (Tessa, Dec 1 2026): was Tue Dec 1, 11:59pm PT.
+const SALE_ENDS_AT: string | null = "2026-12-02T23:59:59-08:00";
 
 export const SALE = {
   /** Master switch: false takes the whole event off the site now, whatever the end date. */
   enabled: true,
   percent: 20,
   name: "Black Friday",
+  /** Shown in the sale bar ("Black Friday, extended") after the one-day extension (Tessa, Dec 1 2026). */
+  extended: true,
   path: "/black-friday",
   endsAt: SALE_ENDS_AT,
   /** On while enabled and before the end time. Read fresh on every render. */
@@ -65,7 +68,7 @@ export const SALE = {
  */
 export const GIFT = {
   startsAt: "2026-11-25T18:00:00-08:00",
-  endsAt: "2026-12-01T23:59:59-08:00",
+  endsAt: "2026-12-02T23:59:59-08:00",
   threshold: 1000,
   qty: 2,
   /** Sentence-case phrase for copy: "two free organic pillows". */
@@ -94,7 +97,11 @@ export const defaultGiftCover = (lines: { productId: string; options: [string, s
 export const giftCounts = (productId: string) => productId !== "ashwick-pillow" && productId !== BUNDLE_CONFIG.beddingSet.handle;
 export const giftActive = (now: number = Date.now()) => now >= Date.parse(GIFT.startsAt) && now <= Date.parse(GIFT.endsAt);
 /** The gift line for offer copy, e.g. "Plus two free organic pillows on orders of $1,000 or more." */
-export const giftLine = () => `Plus ${GIFT.phrase} on orders of $${GIFT.threshold.toLocaleString("en-US")} or more, through Dec 1.`;
+/** The sale's last day, "Dec 2" (Pacific). */
+export const saleEndDayShort = () => (SALE.endsAt ? new Date(SALE.endsAt).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Los_Angeles" }) : "");
+/** The gift's last day, "Dec 2" (Pacific). */
+export const giftEndDay = () => new Date(GIFT.endsAt).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Los_Angeles" });
+export const giftLine = () => `Plus ${GIFT.phrase} on orders of $${GIFT.threshold.toLocaleString("en-US")} or more, through ${giftEndDay()}.`;
 
 /** The live countdown shows only in the final 72 hours (from this time); before it, the offer band says "Ends Dec 1". */
 export const countdownFrom = () => (SALE.endsAt ? Date.parse(SALE.endsAt) - 72 * 3600_000 : Infinity);

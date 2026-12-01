@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useNow } from "@/components/bf-push";
 import { Photo } from "@/components/photo";
 import { holidayDay, upcomingOrderBy } from "@/lib/holiday";
-import { SALE, giftActive, giftLine } from "@/lib/sale";
+import { SALE, giftActive, giftLine, saleEndDayShort } from "@/lib/sale";
 
 export function GiftsHero() {
   const now = useNow();
@@ -21,7 +21,7 @@ export function GiftsHero() {
         <h1 className="hx-h1">Give the gift of home.</h1>
         <p className="hx-sub">
           Made by hand, from nature, to be handed down.
-          {SALE.active && <><br />{SALE.name}: {SALE.percent}% off everything, through Dec 1.{giftActive() && " " + giftLine()}</>}
+          {SALE.active && <><br />{SALE.name}: {SALE.percent}% off everything, through {saleEndDayShort()}.{giftActive() && " " + giftLine()}</>}
         </p>
         <div className="hx-btns">
           <a href="#gifts" className="btn light">Gifts under $300</a>
