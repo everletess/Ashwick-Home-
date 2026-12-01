@@ -177,11 +177,11 @@ import mattressCutawayFleece from "@/assets/photos/mattress-cutaway-fleece.jpg";
 import mattressCutawayFlint from "@/assets/photos/mattress-cutaway-flint.jpg";
 import mattressCutawayFlax from "@/assets/photos/mattress-cutaway-flax.jpg";
 import mattressCutawayMoss from "@/assets/photos/mattress-cutaway-moss.jpg";
-// "Naturally layered" labelled cutaways, one per color (the first numbered versions are kept, unused).
-import mattressLayersSorrel from "@/assets/photos/mattress-layers-sorrel-4.jpg";
-import mattressLayersFleece from "@/assets/photos/mattress-layers-fleece-4.jpg";
-import mattressLayersFlint from "@/assets/photos/mattress-layers-flint-4.jpg";
-import mattressLayersFlax from "@/assets/photos/mattress-layers-flax-4.jpg";
+// "Naturally layered" labelled cutaways, one per color. -5 says "13 inches" (10" mattress + 3" topper, Dec 1 2026); earlier versions are kept, unused.
+import mattressLayersSorrel from "@/assets/photos/mattress-layers-sorrel-5.jpg";
+import mattressLayersFleece from "@/assets/photos/mattress-layers-fleece-5.jpg";
+import mattressLayersFlint from "@/assets/photos/mattress-layers-flint-5.jpg";
+import mattressLayersFlax from "@/assets/photos/mattress-layers-flax-5.jpg";
 import mattressLayersMoss from "@/assets/photos/mattress-layers-moss-2.jpg";
 import mattressSwatchMocha from "@/assets/photos/mattress-swatch-mocha.jpg";
 import mattressSwatchSafari from "@/assets/photos/mattress-swatch-safari.jpg";
