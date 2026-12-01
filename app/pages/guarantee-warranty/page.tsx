@@ -91,8 +91,8 @@ export default function GuaranteePage() {
             <Terms
               rows={[
                 ["Who", "The original purchaser, for as long as they own the mattress."],
-                ["Covered", <>Defects in materials and workmanship, including broken or loose coils, failed seams or tufting, and body impressions beyond normal settling when the mattress is on a suitable foundation.</>],
-                ["Not covered", "Normal wear, stains, misuse, and natural settling of the wool and horsehair layers within normal limits."],
+                ["Covered", <>Defects in materials and workmanship, including broken or loose coils, failed seams or tufting, and body impressions deeper than 1.5 inches, measured on the mattress itself (without the topper) with no one on it, when it&apos;s on a suitable foundation.</>],
+                ["Not covered", "Normal wear, stains, misuse, and natural settling of the wool and horsehair layers of 1.5 inches or less."],
                 ["Our remedy", "We'll repair the affected mattress. Shipping to and from our workshop is paid by the customer."],
                 ["Care", "Rotate the mattress 180° every 3–6 months and keep it on a supportive base. This helps the natural layers wear evenly."],
               ]}
