@@ -20,8 +20,8 @@ export default async function GiftCardPage() {
         <div className="eyebrow">{GIFT_CARD.name}</div>
         <h1 className="h1">Give something real.</h1>
         <p className="body">
-          Good on everything we make: the Ashbury, our pillows, the dog beds and our furniture. It arrives by email at the
-          address you check out with, ready to forward, print or keep.
+          Good on everything we make: the Ashbury, our pillows, the dog beds and our furniture. Sent by email, to you or
+          straight to them with your message, on the day you choose.
         </p>
       </div>
       <div className="wrap" style={{ maxWidth: 560, paddingBottom: 96 }}>

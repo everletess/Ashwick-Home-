@@ -2522,3 +2522,12 @@ button.chip{cursor:pointer}
   .announce-hold{padding:2px 44px 10px}
   .announce-hold::before{content:none}
 }
+
+/* Gift card page: "Send it as a gift" (components/gift-card.tsx) */
+.gc-to{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 20px;margin-top:-8px}
+.gc-to label{display:flex;flex-direction:column;gap:6px}
+.gc-to label.full,.gc-to .full{grid-column:1/-1}
+.gc-to label>span{font:400 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--walnut)}
+.gc-to input,.gc-to textarea{font:300 15px/1.5 var(--sans);padding:10px 12px;border:1px solid var(--hair);border-radius:3px;background:var(--alabaster);color:var(--ink);resize:vertical;min-height:44px}
+.gc-to .fine{margin:0}
+@media (max-width:600px){.gc-to{grid-template-columns:minmax(0,1fr)}}
