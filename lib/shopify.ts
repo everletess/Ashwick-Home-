@@ -152,3 +152,31 @@ export async function fetchPriceOnRequestHandles(): Promise<string[] | null> {
     return null;
   }
 }
+
+export type GiftCardProduct = { title: string; variants: { id: string; title: string; price: number }[] };
+
+/**
+ * The Ashwick gift card (lib/gift-card.ts) as the website's sales channel sees it: its amounts, cheapest first.
+ * Returns null when it isn't there (not created or not published to the site's channel), isn't a Shopify gift card
+ * product, or Shopify can't be reached.
+ */
+export async function fetchGiftCard(handle: string): Promise<GiftCardProduct | null> {
+  if (!STORE || !TOKEN) return null;
+  try {
+    const data = await storefrontFetch(
+      `query($h: String!) { product(handle: $h) { title isGiftCard variants(first: 50) { edges { node { id title availableForSale price { amount } } } } } }`,
+      { h: handle }
+    );
+    const p = data.product;
+    if (!p || !p.isGiftCard) return null;
+    const variants = p.variants.edges
+      .map(({ node: v }: { node: { id: string; title: string; availableForSale: boolean; price: { amount: string } } }) => ({ id: v.id, title: v.title, price: Number(v.price.amount), ok: v.availableForSale }))
+      .filter((v: { ok: boolean; price: number }) => v.ok && v.price > 0)
+      .map(({ id, title, price }: { id: string; title: string; price: number }) => ({ id, title, price }))
+      .sort((a: { price: number }, b: { price: number }) => a.price - b.price);
+    return variants.length ? { title: p.title, variants } : null;
+  } catch (err) {
+    console.error("[fetchGiftCard]", err instanceof Error ? err.message : err);
+    return null;
+  }
+}
