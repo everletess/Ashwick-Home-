@@ -27,7 +27,7 @@ export function GiftsHero() {
           <a href="#gifts" className="btn light">Gifts under $300</a>
           <a href="#sleep-suite" className="btn light">The big gift</a>
         </div>
-        {next && <p className="hx-clock">Order by {holidayDay(next.by)} for delivery before Christmas</p>}
+        {next && <p className="hx-clock">Order by {holidayDay(next.by)} for delivery before Christmas{next.express ? " on dog beds with express shipping" : ""}</p>}
       </div>
     </section>
   );
