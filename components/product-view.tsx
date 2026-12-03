@@ -294,7 +294,7 @@ export function ProductView({ id, initialMode }: { id: string; initialMode: Mode
         {por ? (
           <div className="designed por-cta">
             <button type="button" className="btn full" onClick={() => setAsking(true)}>Request pricing</button>
-            <p className="fine">Questions? Call or text <a href="tel:+17735979629" className="ulink">(773) 597-9629</a></p>
+            <p className="fine">Questions? Call or text <a href="tel:+17473265978" className="ulink">(747) 326-5978</a></p>
             {asking && <RequestPricing piece={p.name} selection={summary.filter(([k]) => k !== "Wood").map(([, v]) => v).join(" · ")} onClose={() => setAsking(false)} />}
           </div>
         ) : (<>
