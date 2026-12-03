@@ -31,9 +31,11 @@ export type HolidayKind = "days" | "dog-bed" | "pillow" | "furniture";
  * The last day to order for delivery before Christmas, by category (Tessa, Nov 5). End of day, Pacific. Each date
  * drops off the site on its own once it has passed.
  */
-export const HOLIDAY_ORDER_BY: { what: string; kinds: HolidayKind[]; by: string }[] = [
+export const HOLIDAY_ORDER_BY: { what: string; kinds: HolidayKind[]; by: string; express?: true }[] = [
   { what: "Furniture", kinds: ["furniture"], by: "2026-11-23T23:59:59-08:00" },
   { what: "Mattresses and dog beds", kinds: ["days", "dog-bed"], by: "2026-12-10T23:59:59-08:00" },
+  // Tessa, Dec 3: dog beds can still make Christmas with the $50 Express rate (Shopify, General profile, 1–2 business days).
+  { what: "Dog beds with express shipping", kinds: ["dog-bed"], by: "2026-12-15T23:59:59-08:00", express: true },
   { what: "Pillows", kinds: ["pillow"], by: "2026-12-19T23:59:59-08:00" },
 ];
 
@@ -43,12 +45,20 @@ export const holidayDay = (iso: string) => new Date(iso).toLocaleDateString("en-
 /** The order-by dates still ahead. */
 export const upcomingOrderBy = (now = Date.now()) => HOLIDAY_ORDER_BY.filter((l) => Date.parse(l.by) >= now);
 
-/** Under Add to cart: "Order by Dec 10 for delivery before Christmas.", or, once that has passed, the new-year line. */
+/**
+ * Under Add to cart: "Order by Dec 10 for delivery before Christmas." (dog beds add the express date), then the express
+ * line once the regular date has passed, then the new-year line.
+ */
 export function holidayNote(kind: HolidayKind, now = Date.now()): string | null {
   if (!giftsActive(now)) return null;
-  const o = HOLIDAY_ORDER_BY.find((l) => l.kinds.includes(kind));
-  if (!o) return null;
-  if (now <= Date.parse(o.by)) return `Order by ${holidayDay(o.by)} for delivery before Christmas.`;
+  const mine = HOLIDAY_ORDER_BY.filter((l) => l.kinds.includes(kind));
+  if (!mine.length) return null;
+  const next = mine.find((l) => now <= Date.parse(l.by));
+  if (next && !next.express) {
+    const exp = mine.find((l) => l.express);
+    return `Order by ${holidayDay(next.by)} for delivery before Christmas${exp ? `, or by ${holidayDay(exp.by)} with express shipping` : ""}.`;
+  }
+  if (next) return `Order by ${holidayDay(next.by)} and choose Express at checkout for delivery before Christmas.`;
   return kind === "furniture" ? "Give it for Christmas, delivered in the new year." : "Arrives after Christmas: a gift for the new year.";
 }
 
@@ -57,7 +67,8 @@ export function cartHolidayNote(kinds: HolidayKind[], now = Date.now()): string 
   if (!giftsActive(now) || !kinds.length) return null;
   const parts: string[] = [];
   const ahead = HOLIDAY_ORDER_BY.filter((l) => l.kinds.some((k) => kinds.includes(k)) && Date.parse(l.by) >= now);
-  if (ahead.length) parts.push(`Order by ${holidayDay(ahead[0].by)} for delivery before Christmas.`);
+  if (ahead.length) parts.push(ahead[0].express ? `Order by ${holidayDay(ahead[0].by)} and choose Express at checkout for delivery before Christmas.` : `Order by ${holidayDay(ahead[0].by)} for delivery before Christmas.`);
+  if (ahead.length && ahead[0].express && kinds.includes("days")) parts.push("Mattresses now arrive after Christmas.");
   if (kinds.includes("furniture")) parts.push("Furniture is delivered in the new year.");
   else if (!ahead.length) parts.push("Your order arrives after Christmas.");
   return parts.join(" ");

@@ -347,7 +347,7 @@ export function HolidayDelivery() {
             {lines.map((l) => <li key={l.what}><span>{l.what}</span><strong>{day(l.by)}</strong></li>)}
           </ul>
         )}
-        <p className="hx-deliv-s">Mattresses ship in 3–4 days and dog beds usually in 3–4 business days. Pillows ship in 1–2 business days. Custom pieces take 8–12 weeks.</p>
+        <p className="hx-deliv-s">Mattresses ship in 3–4 days and dog beds usually in 3–4 business days, or choose Express ($50, 1–2 business days in transit) at checkout. Pillows ship in 1–2 business days. Custom pieces take 8–12 weeks.</p>
         <Link href="/pages/delivery" className="hx-deliv-l">Delivery details →</Link>
       </div>
     </section>
