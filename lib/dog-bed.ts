@@ -15,7 +15,7 @@ export const DOG_BED = {
   path: DOG_BED_PATH,
   title: "The Ashbury Dog Bed",
   collection: "The Ashbury Dog Bed",
-  tagline: "Chemical free for the whole family.",
+  tagline: "Made of nature, for the whole family.",
   /** Shows "Coming soon" and a sign-up button in place of buying, and keeps the page out of search until launch. */
   comingSoon: false,
   /** Ids and swatches are the Ashbury's (lib/mattress.ts), so a dog bed matches its mattress. */
