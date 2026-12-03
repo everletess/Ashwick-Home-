@@ -265,7 +265,7 @@ function PillowCard({ fillId, priority }: { fillId: string; priority?: boolean }
         <p className="pl-card-p">{s.personality}</p>
         <BestFor positions={s.bestFor} />
         <Meter value={s.feel} low="Soft" high="Firm" label="Feel" />
-        <p className="pl-price"><Price price={pillowFromPrice(fillId)} from /></p>
+        <p className="pl-price" aria-live="polite"><Price price={pillowPrice(fillId, size)} /></p>
         <div className="pl-chips" role="group" aria-label="Size">
           {PILLOW_SIZES.map((z) => (
             <button key={z.id} type="button" className={size === z.id ? "on" : ""} aria-pressed={size === z.id} onClick={() => { setSize(z.id); setAdded(false); }}>{sizeShort(z.label)}</button>
