@@ -8,6 +8,7 @@ import { SALE } from "@/lib/sale";
 import { BESPOKE_REPLY } from "@/lib/bespoke";
 import { STUDIO_EMAIL } from "@/lib/site";
 import { subscribeEmail } from "@/lib/subscribe";
+import { track } from "@/lib/pixel";
 
 export { STUDIO_EMAIL };
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // matches the limit in app/api/forms/route.ts
@@ -131,7 +132,8 @@ function PillChoice({ name, label, options, multi }: { name: string; label: stri
 }
 
 export function BespokeForm() {
-  const { sent, sending, error, onSubmit } = useFormSend("bespoke");
+  // Sent to Meta as a Lead, like a swatch order, so the furniture ads can learn from consultation requests.
+  const { sent, sending, error, onSubmit } = useFormSend("bespoke", undefined, (data) => track("Lead", { content_name: "Bespoke consultation" }, String(data.get("email") ?? "")));
   const [trade, setTrade] = useState(false);
   if (sent) {
     return <ThankYou>We&apos;ve received your idea, and we&apos;re already imagining it. We&apos;ll be in touch {BESPOKE_REPLY} to arrange your consultation.</ThankYou>;
