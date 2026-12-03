@@ -19,7 +19,7 @@ const ORG_JSON_LD = {
   name: "Ashwick Home",
   url: "https://ashwickhome.com",
   email: STUDIO_EMAIL,
-  telephone: "+1-773-597-9629",
+  telephone: "+1-747-326-5978",
   address: { "@type": "PostalAddress", streetAddress: "2150 Cesar Chavez St", addressLocality: "San Francisco", addressRegion: "CA", postalCode: "94124", addressCountry: "US" },
   sameAs: [INSTAGRAM_URL, PINTEREST_URL],
 };
