@@ -26,6 +26,12 @@ const ROOMS: { name: string; href: string; photo: PhotoKey; alt: string; pos?: "
   { name: "Gifts", href: "/black-friday#gifts", photo: "pillow-stack-meadow", alt: "A stack of four Ashwick pillows in a sunlit meadow" },
 ];
 
+/** Holiday season (through Jan 4): the Living Room and Bedroom tiles show the holiday Marlowe and the holiday Ashbury. */
+const HOLIDAY_ROOMS: Record<string, { photo: PhotoKey; alt: string }> = {
+  "Living Room": { photo: "holiday-marlowe-tree", alt: "The Marlowe sofa in cream linen beside a lit Christmas tree and fireplace" },
+  Bedroom: { photo: "holiday-suite", alt: "The Ashbury in Sorrel with matching pillows in a bedroom dressed for the holidays" },
+};
+
 export function ShopTheHome() {
   return (
     <section className="he he-oat he-rooms" aria-labelledby="he-rooms-h">
@@ -33,7 +39,7 @@ export function ShopTheHome() {
         <h2 className="eyebrow he-eyebrow" id="he-rooms-h">Shop the home</h2>
         <ul className="he-rooms-grid">
           {/* Through Christmas the Gifts tile opens the Holiday Gifts page, on the Nook by the fire. */}
-          {ROOMS.map((r) => (r.name === "Gifts" && giftsActive() ? { ...r, href: GIFTS_PATH, photo: "holiday-nook" as PhotoKey, alt: "A dog asleep in the Nook Dog Bed in Olive by a lit fireplace hung with garland" } : r)).map((r) => (
+          {ROOMS.map((r) => (holidayActive() && HOLIDAY_ROOMS[r.name] ? { ...r, ...HOLIDAY_ROOMS[r.name], pos: undefined } : r)).map((r) => (r.name === "Gifts" && giftsActive() ? { ...r, href: GIFTS_PATH, photo: "holiday-nook" as PhotoKey, alt: "A dog asleep in the Nook Dog Bed in Olive by a lit fireplace hung with garland" } : r)).map((r) => (
             <li key={r.name}>
               <Link href={r.href} className="he-room">
                 <span className="he-room-img"><Photo src={r.photo} label={r.alt} fill sizes="(max-width: 860px) 100vw, 640px" className={r.pos ? "he-pos-right" : undefined} /></span>
