@@ -26,13 +26,7 @@ export default async function GiftCardPage() {
       </div>
       <div className="wrap" style={{ maxWidth: 560, paddingBottom: 96 }}>
         {card ? (
-          <>
-            <GiftCardBuy variants={card.variants} />
-            <p className="fine" style={{ marginTop: 28 }}>
-              <strong>Paying for an order with two cards?</strong> Buy a gift card with your first card, then check out
-              with the gift card and your second card.
-            </p>
-          </>
+          <GiftCardBuy variants={card.variants} />
         ) : (
           <p className="body">
             Gift cards are on their way to the site. In the meantime, call or text us at{" "}

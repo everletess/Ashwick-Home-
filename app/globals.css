@@ -2531,3 +2531,10 @@ button.chip{cursor:pointer}
 .gc-to input,.gc-to textarea{font:300 15px/1.5 var(--sans);padding:10px 12px;border:1px solid var(--hair);border-radius:3px;background:var(--alabaster);color:var(--ink);resize:vertical;min-height:44px}
 .gc-to .fine{margin:0}
 @media (max-width:600px){.gc-to{grid-template-columns:minmax(0,1fr)}}
+.gc-amount{display:flex;flex-direction:column;gap:8px;margin-top:-8px}
+.gc-amount label{display:flex;flex-direction:column;gap:6px}
+.gc-amount label>span:first-child{font:400 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--walnut)}
+.gc-dollar{display:flex;align-items:center;gap:6px;border:1px solid var(--hair);border-radius:3px;background:var(--alabaster);padding:0 12px;max-width:240px}
+.gc-dollar>span{font:300 17px var(--sans);color:var(--walnut)}
+.gc-dollar input{border:0;background:transparent;font:300 17px var(--sans);color:var(--ink);padding:10px 0;min-height:44px;width:100%;outline:0}
+.gc-amount .fine{margin:0}

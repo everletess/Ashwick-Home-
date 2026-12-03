@@ -17,6 +17,13 @@ export const GIFT_CARD = {
   nameMax: 255,
   /** How far ahead a delivery date can be set. */
   sendOnMaxDays: 90,
+  /** Quick picks; any other amount is typed in. Shopify sells gift cards in set amounts, so the product has every $50
+   *  step from $50 to $4,950 (Tessa, Dec 2): a typed amount must be one of those. */
+  quickPicks: [100, 250, 500, 1000],
+  step: 50,
+  min: 50,
+  /** At this amount and above, the page asks people to contact the studio instead (Tessa, Dec 2). */
+  contactFrom: 5000,
 };
 
 export type GiftRecipient = { email: string; name?: string; message?: string; sendOn?: string; offset?: number };
