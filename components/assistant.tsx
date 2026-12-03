@@ -8,7 +8,7 @@ import { track } from "@/lib/pixel";
 type Msg = { role: "user" | "assistant"; content: string };
 
 const GREETING =
-  "Hi, I'm the Ashwick assistant (an AI). Ask me anything about our furniture, the Ashbury mattress, fabrics, delivery or Bespoke. If you'd like a person, email hello@ashwickhome.com or call (773) 597-9629.";
+  "Hi, I'm the Ashwick assistant (an AI). Ask me anything about our furniture, the Ashbury mattress, fabrics, delivery or Bespoke. If you'd like a person, email hello@ashwickhome.com or call (747) 326-5978.";
 const SUGGESTIONS = ["Soft or firm, which is right for me?", "What fabrics can I choose for a sofa?", "How does the 100-night guarantee work?"];
 // Pages where a floating button would get in the way.
 const HIDDEN = ["/account"];
