@@ -164,7 +164,7 @@ export async function fetchGiftCard(handle: string): Promise<GiftCardProduct | n
   if (!STORE || !TOKEN) return null;
   try {
     const data = await storefrontFetch(
-      `query($h: String!) { product(handle: $h) { title isGiftCard variants(first: 50) { edges { node { id title availableForSale price { amount } } } } } }`,
+      `query($h: String!) { product(handle: $h) { title isGiftCard variants(first: 250) { edges { node { id title availableForSale price { amount } } } } } }`,
       { h: handle }
     );
     const p = data.product;
