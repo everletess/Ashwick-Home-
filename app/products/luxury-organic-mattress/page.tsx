@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   keywords: [
     "organic mattress", "natural mattress", "horsehair mattress", "wool mattress",
     "organic cotton mattress", "non-toxic mattress", "GOTS certified mattress",
-    "handmade mattress USA", "luxury organic mattress", "chemical-free mattress",
+    "handmade mattress USA", "luxury organic mattress", "natural mattress",
     "the Ashbury mattress", "Ashwick Home mattress",
   ],
   openGraph: {
