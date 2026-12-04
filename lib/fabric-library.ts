@@ -41,7 +41,7 @@ const usedOn = (f: FabricId) => visible.filter((p) => p.fabrics.includes(f)).map
 function furnitureColors(f: FabricId): LibraryColor[] {
   const F = FABRICS[f];
   const marlowe = visible.find((p) => p.id === "marlowe")?.colorNames?.[f] ?? {};
-  return (F.colors ?? []).map((c) => ({ id: c.id, label: c.label, code: c.code, swatch: c.swatch, tex: F.tex, alsoCalled: marlowe[c.id] ? `${marlowe[c.id]} on the Marlowe` : undefined }));
+  return (F.colors ?? []).map((c) => ({ id: c.id, label: c.label, code: c.code, swatch: c.swatch, photo: c.photo, tex: c.photo ? undefined : F.tex, alsoCalled: marlowe[c.id] ? `${marlowe[c.id]} on the Marlowe` : undefined }));
 }
 
 /** Fabrics left off the swatch page for now (Tessa, Nov 20: Belgian Linen). Take an id out to bring it back. */
