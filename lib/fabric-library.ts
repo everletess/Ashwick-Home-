@@ -59,6 +59,15 @@ const ALL_FABRICS: LibraryFabric[] = [
     usedOn: usedOn("cotton"), colors: furnitureColors("cotton"),
   },
   {
+    // The Belgian linen-and-wool blend: the Pembroke's second fabric and, for now, the Nook's cover (Tessa, Dec 4: named
+    // for the cloth, not the Nook, which is moving to a cheaper fabric). Id stays "nook" so older links and swatch
+    // requests keep working; the Nook's color names are the colors we send.
+    id: "nook", name: "Belgian Linen/Wool Blend", room: "Furniture",
+    makeupLead: "51% Belgian linen, 49% wool.", makeup: "OEKO-TEX certified.",
+    usedOn: [...visible.filter((p) => p.fabrics.includes("belgian") && p.colorNames?.belgian).map((p) => ({ name: p.name, href: "/products/" + p.id })), { name: NOOK.title, href: NOOK.path }],
+    colors: NOOK.colors.map((c) => ({ id: c.id, label: c.label, photo: c.swatch })),
+  },
+  {
     // Swatch page only for now; not a product option yet (Tessa, Nov 20). OEKO-TEX certified, not organic.
     id: "wool", name: "Wool", room: "Furniture",
     makeupLead: "Wool.", makeup: "A heavyweight, tightly woven 100% wool. Dense, durable and naturally soft. OEKO-TEX certified.",
@@ -90,13 +99,6 @@ const ALL_FABRICS: LibraryFabric[] = [
     usedOn: [{ name: MATTRESS.title, href: MATTRESS_PATH }, { name: DOG_BED.title, href: DOG_BED.path }],
     note: "The Ashwick Pillow's removable covers come in the same four colors.",
     colors: MATTRESS.colors.map((c) => ({ id: c.id, label: c.label, photo: c.swatch })),
-  },
-  {
-    // The Nook's cover fabric, also the Pembroke's Belgian Linen (Tessa, Nov 23); product pages link here for both.
-    id: "nook", name: "Nook cover", room: "Bedroom",
-    makeup: NOOK.materials.find((m) => m.name === "Cover")?.note,
-    usedOn: [{ name: NOOK.title, href: NOOK.path }, ...visible.filter((p) => p.fabrics.includes("belgian") && p.colorNames?.belgian).map((p) => ({ name: p.name, href: "/products/" + p.id }))],
-    colors: NOOK.colors.map((c) => ({ id: c.id, label: c.label, photo: c.swatch })),
   },
 ];
 
