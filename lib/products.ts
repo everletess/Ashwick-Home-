@@ -7,7 +7,7 @@ export type Category = "sofas" | "chairs";
 /** "mattress" lists the Ashbury, which lives in lib/mattress.ts rather than PRODUCTS. */
 export type CollectionHandle = "all" | Category | "mattress";
 
-export type FabricColor = { id: string; label: string; code?: string; swatch: string };
+export type FabricColor = { id: string; label: string; code?: string; swatch: string; /** A photo of the real swatch, shown on the swatch page. */ photo?: PhotoKey };
 export type Fabric = {
   id: FabricId;
   label: string;
@@ -38,7 +38,7 @@ export const FABRICS: Record<FabricId, Fabric> = {
     id: "cotton", label: "Organic Cotton", swatch: "#D6D2C4", tex: "linen",
     detail: "100% certified organic cotton.",
     colors: [
-      { id: "cream", label: "Cream", code: "FA152", swatch: "#E4E0D6" },
+      { id: "cream", label: "Cream", code: "FA152", swatch: "#A39076", photo: "cotton-swatch-cream" }, // Tessa's photo of the real swatch, Dec 4
       { id: "natural", label: "Natural", code: "FA151", swatch: "#C9C5B5" },
       { id: "khaki", label: "Khaki", code: "FA154", swatch: "#8D957F" },
     ],

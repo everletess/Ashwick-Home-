@@ -226,6 +226,7 @@ import holidayBestFriends from "@/assets/photos/holiday-best-friends.jpg";
 import mattressProtector from "@/assets/photos/mattress-protector.jpg";
 // Wool swatches for the swatch page (Tessa, Nov 20), 800×800.
 import woolChalk from "@/assets/photos/ashwick-wool-chalk.jpg";
+import cottonSwatchCream from "@/assets/photos/cotton-swatch-cream.jpg";
 import woolBarley from "@/assets/photos/ashwick-wool-barley.jpg";
 import woolHeron from "@/assets/photos/ashwick-wool-heron.jpg";
 import woolHeather from "@/assets/photos/ashwick-wool-heather.jpg";
@@ -476,6 +477,7 @@ export const PHOTOS = {
   "holiday-best-friends": holidayBestFriends,
   "mattress-protector": mattressProtector,
   "wool-chalk": woolChalk,
+  "cotton-swatch-cream": cottonSwatchCream,
   "wool-barley": woolBarley,
   "wool-heron": woolHeron,
   "wool-heather": woolHeather,
