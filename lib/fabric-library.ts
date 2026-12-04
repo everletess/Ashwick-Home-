@@ -59,10 +59,10 @@ const ALL_FABRICS: LibraryFabric[] = [
     usedOn: usedOn("cotton"), colors: furnitureColors("cotton"),
   },
   {
-    // The Belgian linen-and-wool blend: the Pembroke's second fabric and, for now, the Nook's cover (Tessa, Dec 4: named
+    // Linden, the Belgian linen-and-wool blend: the Pembroke's second fabric and, for now, the Nook's cover (Tessa, Dec 4: named
     // for the cloth, not the Nook, which is moving to a cheaper fabric). Id stays "nook" so older links and swatch
     // requests keep working; the Nook's color names are the colors we send.
-    id: "nook", name: "Belgian Linen/Wool Blend", room: "Furniture",
+    id: "nook", name: FABRICS.belgian.label, room: "Furniture",
     makeupLead: "51% Belgian linen, 49% wool.", makeup: "OEKO-TEX certified.",
     usedOn: [...visible.filter((p) => p.fabrics.includes("belgian") && p.colorNames?.belgian).map((p) => ({ name: p.name, href: "/products/" + p.id })), { name: NOOK.title, href: NOOK.path }],
     colors: NOOK.colors.map((c) => ({ id: c.id, label: c.label, photo: c.swatch })),
