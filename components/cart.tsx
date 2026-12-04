@@ -86,8 +86,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     let restored: CartLine[] = [];
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      // Carts saved before the fabric was renamed say "Italian Linen"; it's Belgian Linen.
-      if (saved) restored = (JSON.parse(saved.replaceAll("Italian Linen", "Belgian Linen")) as CartLine[]).map(migrateLine);
+      // Carts saved before the fabric was renamed say "Italian Linen" or "Belgian Linen"; it's Linden now.
+      if (saved) restored = (JSON.parse(saved.replaceAll("Italian Linen", "Linden").replaceAll("Belgian Linen", "Linden")) as CartLine[]).map(migrateLine);
     } catch {}
     // Pieces now priced upon request come out with their own note; the rest of the cart checks out as usual.
     const porLines = restored.filter((i) => por.has(i.id));

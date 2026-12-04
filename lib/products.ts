@@ -26,7 +26,8 @@ export const FABRICS: Record<FabricId, Fabric> = {
   wool: { id: "wool", label: "Brushed organic wool", swatch: "#B8AB96", tex: "wool" },
   leather: { id: "leather", label: "Vegetable-tanned leather", swatch: "#A36A40", tex: "leather" },
   belgian: {
-    id: "belgian", label: "Belgian Linen", swatch: "#B9AD94", tex: "linen",
+    // Linden (named Dec 4, Tessa): the 51/49 Belgian linen and wool cloth, FAQ559.
+    id: "belgian", label: "Linden", swatch: "#B9AD94", tex: "linen",
     detail: "51% Belgian linen, 49% wool. OEKO-TEX certified.",
     colors: [
       { id: "coco", label: "Coco", code: "FAQ559 0007", swatch: "#B5A88D" },
@@ -66,7 +67,7 @@ export const WOODS: Option[] = [
 ];
 /** Woods some older photos still show (walnut and white oak are no longer offered), for "Photo shows the walnut plinth". */
 export const PHOTO_WOODS: Option[] = [...WOODS, { id: "walnut", label: "Walnut" }, { id: "oak", label: "Oak" }];
-/** Fabrics in the swatch grid (Trade page). Belgian Linen is off the swatch page for now (Tessa, Nov 20). */
+/** Fabrics in the swatch grid (Trade page). Linden is on the swatch page under its Nook colors. */
 export const SWATCH_ORDER: FabricId[] = ["irish", "cotton"];
 
 
@@ -272,39 +273,39 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "chatsworth", name: "The Chatsworth", type: "Sofa", category: "sofas", price: 10500,
     preorder: true,
-    line: "A sculptural curved sofa, in Irish Linen, Organic Cotton or Belgian Linen.",
+    line: "A sculptural curved sofa, in Irish Linen, Organic Cotton or Linden.",
     photos: ["chatsworth-hero", "chatsworth-s1"],
     photoTags: { "chatsworth-s1": { fabric: "irish", color: "ivory" } },
     fabrics: ["irish", "cotton", "belgian"], designedFabric: "irish",
     fabricColors: { irish: ["ivory", "sand", "coco", "dove", "white", "cream", "flax", "oatmeal"] },
-    materials: "Solid hardwood frame · Irish Linen, Organic Cotton or Belgian Linen upholstery",
+    materials: "Solid hardwood frame · Irish Linen, Organic Cotton or Linden upholstery",
     delivery: WHITE_GLOVE,
   },
   {
     id: "cotswold", name: "The Cotswold", type: "Sofa", category: "sofas", price: 8500, priceFrom: true,
     preorder: true,
-    line: "A deep, curved modular sofa with a chaise, in Irish Linen, Organic Cotton or Belgian Linen.",
+    line: "A deep, curved modular sofa with a chaise, in Irish Linen, Organic Cotton or Linden.",
     photos: ["csofa-hero-2", "csofa-hero", "csofa-studio", "csofa-b", "csofa-c", "csofa-a", "cchair-c", "csofa-d"], cardSingle: true,
     cardPhoto: "csofa-hero-2",
     photoTags: { "csofa-hero": { fabric: "irish", color: "ivory" }, "csofa-studio": { fabric: "irish", color: "ivory" } },
     fabrics: ["irish", "cotton", "belgian"], designedFabric: "irish",
     fabricColors: { irish: ["ivory", "sand", "coco", "dove", "white", "cream", "flax", "oatmeal"] },
-    materials: "Solid hardwood frame · Modular sections with chaise · Irish Linen, Organic Cotton or Belgian Linen upholstery",
+    materials: "Solid hardwood frame · Modular sections with chaise · Irish Linen, Organic Cotton or Linden upholstery",
     delivery: WHITE_GLOVE,
   },
   {
     id: "burford", name: "The Burford", type: "Sofa", category: "sofas", price: 6500, priceFrom: true,
     preorder: true,
-    line: "A deep, slipcovered sofa with a tailored skirt, in Irish Linen, Organic Cotton or Belgian Linen.",
+    line: "A deep, slipcovered sofa with a tailored skirt, in Irish Linen, Organic Cotton or Linden.",
     photos: ["burford-hero", "burford-1", "burford-2", "burford-3"],
     photoTags: { "burford-1": { fabric: "irish", color: "white" } },
     fabrics: ["irish", "cotton", "belgian"], designedFabric: "irish",
-    materials: "Solid hardwood frame · Removable slipcover in Irish Linen, Organic Cotton or Belgian Linen",
+    materials: "Solid hardwood frame · Removable slipcover in Irish Linen, Organic Cotton or Linden",
     delivery: WHITE_GLOVE,
   },
   {
     id: "pembroke", name: "The Pembroke", type: "Chair", category: "chairs", price: 5000,
-    line: "A sculptural wingback lounge chair on a swivel base, in Irish Linen or Belgian Linen.",
+    line: "A sculptural wingback lounge chair on a swivel base, in Irish Linen or Linden.",
     // Fabrics (Tessa, Nov 23): the Marlowe's Irish Linen in all eight of its colors and names, plus the Nook's cover
     // fabric (Belgian linen and wool) in the Nook's three colors. Organic Cotton is off the Pembroke. One price for both.
     // Photos (Tessa, Nov 23): renders of the real chair (Higgsfield, from pembroke-hero) in each color, then the
@@ -335,7 +336,7 @@ const ALL_PRODUCTS: Product[] = [
     fabricColors: { irish: ["white", "cream", "flax", "oatmeal", "ivory", "sand", "coco", "dove"], belgian: ["moss", "ivory", "coco"] },
     colorNames: { irish: MARLOWE_COLORS, belgian: NOOK_COLORS },
     delivery: WHITE_GLOVE,
-    materials: "Solid hardwood frame · Swivel base · Irish Linen or Belgian Linen (linen and wool) upholstery",
+    materials: "Solid hardwood frame · Swivel base · Irish Linen or Linden (Belgian linen and wool) upholstery",
     dimensions: {
       overall: "36″ W × 36.5″ D × 39″ H",
       rows: [
@@ -351,12 +352,12 @@ const ALL_PRODUCTS: Product[] = [
   {
     id: "cotswold-chair", name: "The Cotswold Chair", type: "Chair", category: "chairs", price: 4000,
     preorder: true,
-    line: "A deep, rounded lounge chair made to sit beside the Cotswold sofa, in Irish Linen, Organic Cotton or Belgian Linen.",
+    line: "A deep, rounded lounge chair made to sit beside the Cotswold sofa, in Irish Linen, Organic Cotton or Linden.",
     photos: ["cchair-studio", "cchair-c"], cardSingle: true,
     photoTags: { "cchair-studio": { fabric: "irish", color: "ivory" } },
     fabrics: ["irish", "cotton", "belgian"], designedFabric: "irish",
     fabricColors: { irish: ["ivory", "sand", "coco", "dove", "white", "cream", "flax", "oatmeal"] },
-    materials: "Solid hardwood frame · Irish Linen, Organic Cotton or Belgian Linen upholstery",
+    materials: "Solid hardwood frame · Irish Linen, Organic Cotton or Linden upholstery",
     delivery: WHITE_GLOVE,
   },
   {
