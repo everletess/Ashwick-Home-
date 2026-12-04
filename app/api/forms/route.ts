@@ -2,6 +2,7 @@
 // Needs RESEND_API_KEY and a verified sending domain; see README "Forms".
 
 import { STUDIO_EMAIL } from "@/lib/site";
+import { logSwatchRequest } from "@/lib/swatch-sheet";
 
 const FORMS = {
   newsletter: "Newsletter sign-up",
@@ -98,5 +99,7 @@ export async function POST(req: Request) {
     console.error("Form email failed", form, res?.status, res && (await res.text().catch(() => "")));
     return fail(502, "We couldn't send that just now.");
   }
+  // Swatch requests are also logged to the tracker sheet (best effort; the studio email above is the backup).
+  if (form === "swatches") await logSwatchRequest(data);
   return Response.json({ ok: true });
 }
