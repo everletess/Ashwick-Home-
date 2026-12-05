@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/pages/bespoke`, priority: 0.7 },
     { url: `${BASE}/pages/guarantee-warranty`, priority: 0.6 },
     { url: `${BASE}/pages/fabric-swatches`, priority: 0.5 },
+    { url: `${BASE}/pages/read-your-tag`, priority: 0.5 },
     { url: `${BASE}/pages/trade`, priority: 0.4 },
     { url: `${BASE}/pages/faqs`, priority: 0.5 },
     { url: `${BASE}/pages/delivery`, priority: 0.4 },
