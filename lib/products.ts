@@ -30,9 +30,9 @@ export const FABRICS: Record<FabricId, Fabric> = {
     id: "belgian", label: "Linden", swatch: "#B9AD94", tex: "linen",
     detail: "51% Belgian linen, 49% wool. OEKO-TEX certified.",
     colors: [
-      { id: "coco", label: "Coco", code: "FAQ559 0007", swatch: "#B5A88D" },
-      { id: "moss", label: "Moss", code: "FAQ559 0001", swatch: "#5F6752" },
-      { id: "ivory", label: "Ivory", code: "FAQ559 0005", swatch: "#D8D5CC" },
+      { id: "coco", label: "Coco", code: "FAQ559 0007", swatch: "#A48C71" },
+      { id: "moss", label: "Moss", code: "FAQ559 0001", swatch: "#756855" },
+      { id: "ivory", label: "Ivory", code: "FAQ559 0005", swatch: "#9B9782" },
     ],
   },
   cotton: {
