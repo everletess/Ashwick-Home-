@@ -99,7 +99,7 @@ export default function ReadYourTagPage() {
             <tbody>
               {WORDS.map(([w, m]) => (
                 <tr key={w}>
-                  <th scope="row" data-label="On the tag">{w}</th>
+                  <th scope="row">{w}</th>
                   <td>{m}</td>
                 </tr>
               ))}
@@ -119,7 +119,7 @@ export default function ReadYourTagPage() {
         <div className="wrap center-head">
           <h2 className="h2">Want us to read yours?</h2>
           <p className="body" style={{ marginTop: 24 }}>
-            Send a photo of your tag to us on Instagram, or text it to {STUDIO_PHONE}. A real person on our team will tell you what&apos;s inside, usually within a few hours.
+            Send a photo of your tag to us on Instagram, or text it to <span style={{ whiteSpace: "nowrap" }}>{STUDIO_PHONE}</span>. A real person on our team will tell you what&apos;s inside, usually within a few hours.
           </p>
           <div className="btns" style={{ justifyContent: "center" }}>
             <a href={DM_URL} className="btn" target="_blank" rel="noopener noreferrer">Message us on Instagram</a>
