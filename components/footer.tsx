@@ -40,6 +40,7 @@ export function Footer() {
         <div className="ftr-bot">
           <span>© 2026 Ashwick Home, LLC</span>
           <span>Handmade in the USA</span>
+          <span>Woman-owned</span>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href={PINTEREST_URL} target="_blank" rel="noopener noreferrer">Pinterest</a>
           <Link href="/pages/trade-terms">Trade terms</Link>
