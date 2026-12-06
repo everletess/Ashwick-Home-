@@ -200,9 +200,29 @@ export const salePrice = (n: number) => (SALE.active ? Math.round(n * (100 - SAL
 /** A bundle line's price: the same sitewide percent off list (while the event is on). */
 export const bundlePrice = salePrice;
 
-/** Standalone mattresses always keep the usual white glove charge; the bundle's mattress line carries a free one. */
-/** While the sale runs, white glove on the standalone mattress is free too; it goes back to the usual charge when the sale ends. */
-export const mattressDelivery = () => ({ label: MATTRESS.delivery.label, price: SALE.active ? 0 : MATTRESS.delivery.price });
+/**
+ * Free white glove on every Ashbury through the Christmas order-by date (Tessa, Dec 6 2026: "free white glove delivery
+ * through Dec 10th"). Like the sale, it checks out as the bundle mattress product (free white glove delivery profile)
+ * and turns off on its own at `endsAt`, when the $200 charge comes back.
+ */
+export const GLOVE_OFFER = {
+  endsAt: "2026-12-10T23:59:59-08:00",
+  /** "Dec 10" */
+  day: "Dec 10",
+  get active() {
+    return Date.now() < Date.parse(this.endsAt);
+  },
+};
+
+/** True while white glove on the Ashbury is free: during the sale, or during the December offer. */
+export const mattressGloveFree = () => SALE.active || GLOVE_OFFER.active;
+
+/** "Free white glove delivery during the sale" / "… through Dec 10", or null when it isn't free. */
+export const freeGloveWords = () =>
+  SALE.active ? "Free white glove delivery during the sale" : GLOVE_OFFER.active ? `Free white glove delivery through ${GLOVE_OFFER.day}` : null;
+
+/** Standalone mattresses keep the usual white glove charge, except while it's free (the sale, or the December offer). */
+export const mattressDelivery = () => ({ label: MATTRESS.delivery.label, price: mattressGloveFree() ? 0 : MATTRESS.delivery.price });
 export const bundleMattressDelivery = () => ({ label: MATTRESS.delivery.label, price: BUNDLE_CONFIG.whiteGloveIncluded ? 0 : MATTRESS.delivery.price });
 
 /** A cart line's delivery as stored. */

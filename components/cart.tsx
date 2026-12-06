@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { track } from "@/lib/pixel";
 import { trackAddedToCart } from "@/lib/subscribe";
 import type { PhotoKey } from "@/lib/photos";
-import { BUNDLES, SALE, bundlePrice, bundleTitleFor, orderDelivery, salePrice } from "@/lib/sale";
+import { BUNDLES, bundlePrice, bundleTitleFor, orderDelivery, salePrice } from "@/lib/sale";
 import { isUnavailable, migrateLine, productPathOf } from "@/lib/cart-migrate";
 import { usePriceOnRequest } from "@/components/price-on-request";
 import { pillowCount, pillowSetUnit } from "@/lib/pillow-sets";
@@ -18,9 +18,9 @@ export const bundleIdOf = (l: { options: [string, string][] }) =>
 export const unitTotal = (l: { id: string; price: number | null; options?: [string, string][]; delivery?: { label: string; price: number } }) =>
   (l.options && bundleIdOf({ options: l.options }) ? bundlePrice(l.price ?? 0) : salePrice(l.price ?? 0)) + mattressDeliveryOf(l);
 
-import { isFurnitureLine } from "@/lib/sale";
+import { isFurnitureLine, mattressGloveFree } from "@/lib/sale";
 /** A mattress line carries its own delivery per unit; furniture delivery is per order. */
-const mattressDeliveryOf = (l: { id: string; delivery?: { label: string; price: number } }) => (isFurnitureLine(l) || SALE.active ? 0 : (l.delivery?.price ?? 0));
+const mattressDeliveryOf = (l: { id: string; delivery?: { label: string; price: number } }) => (isFurnitureLine(l) || mattressGloveFree() ? 0 : (l.delivery?.price ?? 0));
 
 export type CartLine = {
   lineId: string;

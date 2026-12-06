@@ -52,7 +52,7 @@ New email subscribers get ${WELCOME_OFFER.percent}% off their first order. They 
 
 THE ASHBURY MATTRESS (${SITE}${MATTRESS_PATH})
 ${M.title}, ${M.collection}. An all-natural mattress, hand-tufted and made in color. A ${M.mattressHeight} mattress with a ${M.topperHeight} topper included (${M.combinedHeight} in total).
-Sizes and prices (topper included; white glove delivery is ${fmt(M.delivery.price)} extra):
+Sizes and prices (topper included; white glove delivery is ${fmt(M.delivery.price)} extra, but it is free on every Ashbury ordered through Dec 10, 2026, 11:59pm Pacific, applied automatically at checkout):
 ${M.sizes.map((s) => `- ${s.label}: ${s.dims}, ${fmt(s.price)}`).join("\n")}
 ${M.customSize}
 Feels (same price): Soft, a deeper, more cushioned top for side sleepers and anyone who likes to sink in. Firm, more supportive and even, for back and stomach sleepers. Both share the same materials and construction.
