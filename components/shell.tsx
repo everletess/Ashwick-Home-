@@ -21,7 +21,7 @@ import { pillowCount, pillowSetSave, pillowSetUnit } from "@/lib/pillow-sets";
 import { PILLOW_ID } from "@/lib/pillow";
 import { bundleIdOf, useCart, type CartLine, CartNoticeBox, unitTotal } from "@/components/cart";
 import { HOLD } from "@/lib/hold";
-import { BUNDLE_CONFIG, NO_WAS_PRICE, SLEEP_SUITE, SLEEP_SUITE_BEDDING_NAME, bundleColorOf, bundlePhotoFor, bundleTitleFor, SALE, bundlePrice, deliveryFor, isFurnitureLine, orderDelivery, salePrice, GIFT, giftActive, giftCounts, defaultGiftCover, saleEndWords, giftEndDay, type GiftCover } from "@/lib/sale";
+import { BUNDLE_CONFIG, NO_WAS_PRICE, SLEEP_SUITE, SLEEP_SUITE_BEDDING_NAME, bundleColorOf, bundlePhotoFor, bundleTitleFor, SALE, bundlePrice, deliveryFor, isFurnitureLine, mattressGloveFree, GLOVE_OFFER, orderDelivery, salePrice, GIFT, giftActive, giftCounts, defaultGiftCover, saleEndWords, giftEndDay, type GiftCover } from "@/lib/sale";
 import { STUDIO_EMAIL, STUDIO_PHONE } from "@/lib/site";
 import { PRODUCTS } from "@/lib/products";
 import type { PhotoKey } from "@/lib/photos";
@@ -196,7 +196,7 @@ function CartHoliday({ items, gift, onGift }: { items: CartLine[]; gift: { on: b
 /** The line under the cart subtotal: delivery (white glove for furniture and the mattress, free for dog beds), ship time and payment. */
 /** What the cart's qualifying products cost after the sale: the gift's threshold (mirrors /api/checkout). */
 const giftBasis = (items: CartLine[]) =>
-  items.filter((i) => giftCounts(i.id)).reduce((s, i) => s + (i.price == null ? 0 : (unitTotal(i) - (i.delivery && !isFurnitureLine(i) && !SALE.active ? i.delivery.price : 0)) * i.qty), 0);
+  items.filter((i) => giftCounts(i.id)).reduce((s, i) => s + (i.price == null ? 0 : (unitTotal(i) - (i.delivery && !isFurnitureLine(i) && !mattressGloveFree() ? i.delivery.price : 0)) * i.qty), 0);
 const giftEarned = (items: CartLine[]) => giftActive() && items.length > 0 && giftBasis(items) >= GIFT.threshold;
 
 /** The gift line in the cart: how much more to spend (only while the gift runs). Once earned, GiftPicker says it instead. */
@@ -224,7 +224,7 @@ function GiftPicker({ cover, onPick }: { cover: GiftCover; onPick: (c: GiftCover
 
 function cartNote(items: CartLine[]) {
   const sale = (SALE.active ? `${SALE.name}: ${SALE.percent}% off is applied automatically at checkout. ` : "") + giftNote(items);
-  const freeGlove = SALE.active && items.some((i) => i.id === MATTRESS.id) ? "White glove delivery on the mattress is free during the sale. " : "";
+  const freeGlove = mattressGloveFree() && items.some((i) => i.id === MATTRESS.id) ? `White glove delivery on the mattress is free ${SALE.active ? "during the sale" : `through ${GLOVE_OFFER.day}`}. ` : "";
   if (!items.every((i) => i.delivery || isDogBed(i.id))) return sale + freeGlove + "Pay in full at checkout, or over time with Shop Pay Installments, subject to approval. Taxes and shipping calculated at checkout.";
   const mattress = items.some((i) => i.id === MATTRESS.id);
   const dogBeds = items.some((i) => isDogBed(i.id));
@@ -350,12 +350,14 @@ export function AnnouncementBar() {
   }
 
   // After Black Friday, through Christmas: the order-by dates, linking to the Holiday Gifts page.
-  const holidayLine = holidayBarLine();
+  // Through Dec 10 the bar leads with the free white glove offer on the Ashbury (Tessa, Dec 6), then the holiday dates.
+  const gloveLine = GLOVE_OFFER.active ? `Free white glove delivery on the Ashbury · Order by ${GLOVE_OFFER.day} for Christmas` : null;
+  const holidayLine = gloveLine ?? holidayBarLine();
   if (holidayLine) {
     if (dismissed) return null;
     return (
       <div className="announce announce-sale">
-        <Link href={GIFTS_PATH} className="announce-link"><span>{holidayLine}</span></Link>
+        <Link href={gloveLine ? MATTRESS_PATH : GIFTS_PATH} className="announce-link"><span>{holidayLine}</span></Link>
         <button
           type="button"
           className="announce-x"

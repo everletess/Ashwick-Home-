@@ -5,7 +5,7 @@
 import { type ShopifyVariant } from "@/lib/shopify";
 import { MATTRESS } from "@/lib/mattress";
 import { DOG_BED_ID, NOOK } from "@/lib/dog-bed";
-import { BUNDLE_CONFIG, SALE } from "@/lib/sale";
+import { BUNDLE_CONFIG, mattressGloveFree } from "@/lib/sale";
 import { PILLOW_ID } from "@/lib/pillow";
 
 export type CheckoutRequestLine = {
@@ -154,8 +154,17 @@ export function variantForLine(variants: ShopifyVariant[], line: CheckoutRequest
   if (line.productId === BUNDLE_CONFIG.beddingSet.handle) return beddingSetVariant(variants, line.options);
   if (line.productId === PILLOW_ID) return pillowVariant(variants, line.options);
   if (line.productId === MATTRESS.id) {
-    const inBundle = line.options.some(([k]) => k === "_Bundle") || SALE.active; // sale: every mattress rides the free white glove product
-    return mattressVariant(variants, line.options, inBundle);
+    if (line.options.some(([k]) => k === "_Bundle")) return mattressVariant(variants, line.options, true);
+    // While white glove is free (the sale, or the December offer) every mattress rides the free white glove product.
+    // Outside a bundle, never let a missing bundle product block a mattress sale: fall back to the usual product.
+    if (mattressGloveFree()) {
+      try {
+        return mattressVariant(variants, line.options, true);
+      } catch (e) {
+        console.error("[checkout] free white glove mattress product unavailable, using the standard mattress", e);
+      }
+    }
+    return mattressVariant(variants, line.options, false);
   }
   if (line.productId === NOOK.id) return dogBedVariant(variants, line.options, "nook-dog-bed");
   if (line.productId === DOG_BED_ID) return dogBedVariant(variants, line.options);
