@@ -35,6 +35,7 @@ import { MATTRESS, MATTRESS_PATH } from "@/lib/mattress";
 import { NewBadge, useNow } from "@/components/bf-push";
 import { DOG_BED_ID, NOOK } from "@/lib/dog-bed";
 import { closedNote } from "@/lib/delivery-estimate";
+import { GIVE_ASHBURY, isAshburyGift } from "@/lib/give-ashbury";
 import { ASHBURY_PATH, FURNITURE_MATERIALS_PATH, MATERIALS_PATH } from "@/lib/materials";
 
 const MATERIAL_LINKS: [string, string, string][] = [
@@ -163,7 +164,7 @@ import { fmt } from "@/lib/products";
 const isDogBed = (id: string) => id === DOG_BED_ID || id === NOOK.id;
 /** How a cart line ships, for the holiday order-by dates (lib/holiday.ts). */
 const holidayKind = (i: CartLine): HolidayKind =>
-  isFurnitureLine(i) ? "furniture" : i.id === PILLOW_ID || i.id === BUNDLE_CONFIG.beddingSet.handle ? "pillow" : isDogBed(i.id) ? "dog-bed" : "days";
+  isFurnitureLine(i) ? "furniture" : isAshburyGift(i) || i.id === PILLOW_ID || i.id === BUNDLE_CONFIG.beddingSet.handle ? "pillow" : isDogBed(i.id) ? "dog-bed" : "days";
 
 /** The longest gift message we pass on (it goes on the Shopify order as its note). */
 const GIFT_MSG_MAX = 300;
@@ -224,13 +225,17 @@ function GiftPicker({ cover, onPick }: { cover: GiftCover; onPick: (c: GiftCover
 
 function cartNote(items: CartLine[]) {
   const sale = (SALE.active ? `${SALE.name}: ${SALE.percent}% off is applied automatically at checkout. ` : "") + giftNote(items);
-  const freeGlove = mattressGloveFree() && items.some((i) => i.id === MATTRESS.id) ? `White glove delivery on the mattress is free ${SALE.active ? "during the sale" : `through ${GLOVE_OFFER.day}`}. ` : "";
+  const gifts = items.some(isAshburyGift);
+  const freeGlove = gifts
+    ? `${GIVE_ASHBURY.name}: the gift box arrives by Christmas (order by ${GIVE_ASHBURY.boxOrderBy}); in January they choose the color and feel, and white glove delivery is free. `
+    : mattressGloveFree() && items.some((i) => i.id === MATTRESS.id) ? `White glove delivery on the mattress is free ${SALE.active ? "during the sale" : `through ${GLOVE_OFFER.day}`}. ` : "";
   if (!items.every((i) => i.delivery || isDogBed(i.id))) return sale + freeGlove + "Pay in full at checkout, or over time with Shop Pay Installments, subject to approval. Taxes and shipping calculated at checkout.";
-  const mattress = items.some((i) => i.id === MATTRESS.id);
+  // A gifted Ashbury is made in January, so the ship times are for the mattresses bought for now.
+  const mattress = items.some((i) => i.id === MATTRESS.id && !isAshburyGift(i));
   const dogBeds = items.some((i) => isDogBed(i.id));
-  return sale + [
+  return sale + freeGlove + [
     items.some((i) => deliveryFor(i)?.price) && "Includes white glove delivery.",
-    items.some((i) => i.id === MATTRESS.id) && !items.some((i) => deliveryFor(i)?.price) && "White glove delivery is free during the sale.",
+    !gifts && items.some((i) => i.id === MATTRESS.id) && !items.some((i) => deliveryFor(i)?.price) && !mattressGloveFree() && "White glove delivery is free during the sale.",
     dogBeds && "Dog beds ship free.",
     mattress && (dogBeds ? "Mattresses ship within 3–4 days; dog beds usually within 3–4 business days." : "Ships within 3–4 days."),
     !mattress && dogBeds && "Usually ships within 3–4 business days.",

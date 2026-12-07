@@ -6,6 +6,7 @@ import { type ShopifyVariant } from "@/lib/shopify";
 import { MATTRESS } from "@/lib/mattress";
 import { DOG_BED_ID, NOOK } from "@/lib/dog-bed";
 import { BUNDLE_CONFIG, mattressGloveFree } from "@/lib/sale";
+import { isAshburyGift } from "@/lib/give-ashbury";
 import { PILLOW_ID } from "@/lib/pillow";
 
 export type CheckoutRequestLine = {
@@ -155,6 +156,18 @@ export function variantForLine(variants: ShopifyVariant[], line: CheckoutRequest
   if (line.productId === PILLOW_ID) return pillowVariant(variants, line.options);
   if (line.productId === MATTRESS.id) {
     if (line.options.some(([k]) => k === "_Bundle")) return mattressVariant(variants, line.options, true);
+    // Give the Ashbury: the recipient chooses feel and color in January, so match the size on the default feel and
+    // color (same price for all) and keep the "Recipient chooses" words on the order. White glove is free on every gift.
+    if (isAshburyGift(line)) {
+      const placeholder = line.options.map(([k, v]): [string, string] =>
+        k === "Feel" ? [k, MATTRESS.feels[0].label] : k === "Color" ? [k, MATTRESS.colors.find((c) => c.id === MATTRESS.defaultColor)!.label] : [k, v]);
+      try {
+        return mattressVariant(variants, placeholder, true);
+      } catch (e) {
+        console.error("[checkout] free white glove mattress product unavailable for a gift, using the standard mattress", e);
+        return mattressVariant(variants, placeholder, false);
+      }
+    }
     // While white glove is free (the sale, or the December offer) every mattress rides the free white glove product.
     // Outside a bundle, never let a missing bundle product block a mattress sale: fall back to the usual product.
     if (mattressGloveFree()) {
