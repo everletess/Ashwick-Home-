@@ -7,6 +7,8 @@ import { useNow } from "@/components/bf-push";
 import { Photo } from "@/components/photo";
 import { holidayDay, upcomingOrderBy } from "@/lib/holiday";
 import { SALE, giftActive, giftLine, saleEndDayShort } from "@/lib/sale";
+import { GIVE_ASHBURY } from "@/lib/give-ashbury";
+import { MATTRESS_PATH } from "@/lib/mattress";
 
 export function GiftsHero() {
   const now = useNow();
@@ -39,6 +41,31 @@ export function GiftsHelp() {
     <section className="wrap gx-help">
       <p>Not sure what to give? Call or text us and we&rsquo;ll help you choose. Every piece is handmade to order in the USA.</p>
       <Link href="/collections/all" className="ulink">Shop everything →</Link>
+    </section>
+  );
+}
+
+/** Give the Ashbury on the Gifts page (Tessa, Dec 7): a gift box by Christmas, the mattress chosen in January. */
+export function GiveAshburyFeature() {
+  if (!GIVE_ASHBURY.active) return null;
+  return (
+    <section className="hx-deal hx-oat hx-mirror" id="give-the-ashbury" aria-labelledby="gx-give-h">
+      <div className="hx-deal-img">
+        <Photo src="holiday-suite" label="The Ashbury made up in a winter bedroom with a wreath in the window" fill sizes="(max-width: 860px) 100vw, 55vw" />
+      </div>
+      <div className="hx-deal-t">
+        <p className="hx-no"><em>New</em> · {GIVE_ASHBURY.name}</p>
+        <h2 className="hx-h2" id="gx-give-h"><Link href={GIVE_ASHBURY.path} className="hx-h2-link">A mattress, under the tree.</Link></h2>
+        <p className="hx-line">
+          Give the box: a swatch of every color, a lock of Living Wool and Swedish horsehair, and your card, by Christmas.
+          In January they choose the color and feel, and we make their Ashbury.
+        </p>
+        <p className="hx-note">Free white glove delivery on every gift. Order by {GIVE_ASHBURY.boxOrderBy} for the box to arrive by Christmas.</p>
+        <div className="hx-cta">
+          <Link href={`${MATTRESS_PATH}?gift=1`} className="btn">Give the Ashbury</Link>
+          <Link href={GIVE_ASHBURY.path} className="ulink">How it works</Link>
+        </div>
+      </div>
     </section>
   );
 }

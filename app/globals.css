@@ -2538,3 +2538,17 @@ button.chip{cursor:pointer}
 .gc-dollar>span{font:300 17px var(--sans);color:var(--walnut)}
 .gc-dollar input{border:0;background:transparent;font:300 17px var(--sans);color:var(--ink);padding:10px 0;min-height:44px;width:100%;outline:0}
 .gc-amount .fine{margin:0}
+/* Give the Ashbury: the note in place of feel and color (components/mattress-view.tsx) */
+.give-note{padding:16px 18px;background:var(--linen);border-left:2px solid var(--sorrel)}
+.give-note-h{margin:0 0 6px;font:400 20px/1.25 var(--serif)}
+.give-note .fine{margin:0}
+/* Give the Ashbury page (app/pages/give-the-ashbury) */
+.give-wrap{max-width:880px}
+.give-box{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.give-box li{display:flex;flex-direction:column;gap:10px;font:400 13px/1.35 var(--sans);color:var(--walnut)}
+.give-box-img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--alabaster)}
+.give-box-img img{object-fit:cover}
+.give-faq{margin:32px 0 0}
+.give-faq dt{font:400 20px/1.3 var(--serif);margin-top:24px}
+.give-faq dd{margin:6px 0 0;font:300 15px/1.6 var(--sans);color:var(--walnut);max-width:62ch}
+@media (max-width:860px){.give-box{grid-template-columns:repeat(3,minmax(0,1fr))}}

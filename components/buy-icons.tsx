@@ -53,12 +53,12 @@ export function TrustRow({ items }: { items: [IconName, string, string?][] }) {
 }
 
 /** The ship time, called out above Add to cart. */
-export function ShipsFast({ when, note }: { when: string; note: string }) {
+export function ShipsFast({ when, note, head }: { when: string; note: string; head?: string }) {
   return (
     <div className="ships-fast">
       <Icon name="clock" size={22} />
       <div>
-        <p className="ships-fast-h">Ships within {when}</p>
+        <p className="ships-fast-h">{head ?? `Ships within ${when}`}</p>
         <p className="ships-fast-b">{note}</p>
       </div>
     </div>

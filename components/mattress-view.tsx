@@ -23,21 +23,32 @@ import { track, trackThen } from "@/lib/pixel";
 import { trackAddedToCart } from "@/lib/subscribe";
 import { attributionAttributes } from "@/lib/attribution";
 import { WINTER_ROOM_BY_COLOR, holidayActive } from "@/lib/holiday";
+import { GIVE_ASHBURY } from "@/lib/give-ashbury";
 
 const M = MATTRESS;
 
 /** Gallery + buy box for the mattress. The gallery follows the Color selection. */
 /** The buy box in the color named by ?color=<name> (from the home page feature). Render inside <Suspense>. */
 export function MattressViewFromURL() {
-  return <MattressView initialColor={colorFromParam(useSearchParams().get("color"))} />;
+  const params = useSearchParams();
+  return <MattressView initialColor={colorFromParam(params.get("color"))} initialGift={params.get("gift") === "1"} />;
 }
 
-export function MattressView({ initialColor }: { initialColor?: string }) {
+/** "For me" or "A gift" (Give the Ashbury, lib/give-ashbury.ts), while the gift is offered. */
+const FOR_WHOM = [
+  { id: "me", label: "For me" },
+  { id: "gift", label: "A gift" },
+];
+
+export function MattressView({ initialColor, initialGift }: { initialColor?: string; initialGift?: boolean }) {
   const cart = useCart();
   const [size, setSize] = useState(M.defaultSize);
   const [feel, setFeel] = useState(M.feels[0].id);
   const [color, setColorState] = useState(initialColor ?? M.defaultColor);
   const [img, setImg] = useState(0);
+  // Give the Ashbury: the buyer picks the size; the recipient chooses the feel and color in January.
+  const [giftChoice, setGift] = useState(!!initialGift);
+  const gift = giftChoice && GIVE_ASHBURY.active;
   const buyRef = useRef<HTMLButtonElement>(null);
 
   const sel = colorById(color);
@@ -80,6 +91,14 @@ export function MattressView({ initialColor }: { initialColor?: string }) {
   }, [sz.price]);
 
   const feelLabel = M.feels.find((f) => f.id === feel)!.label;
+  // A gift line: the feel and color say the recipient chooses, the "Gift" property tells the team to send the box,
+  // and white glove is free (lib/checkout-match.ts sends it to the free white glove product).
+  const lineOptions = (): [string, string][] =>
+    gift
+      ? [["Size", `${sz.label} (${sz.dims})`], ["Feel", GIVE_ASHBURY.later], ["Color", GIVE_ASHBURY.later], ["Gift", GIVE_ASHBURY.orderNote], [GIVE_ASHBURY.key, GIVE_ASHBURY.name]]
+      : [["Size", `${sz.label} (${sz.dims})`], ["Feel", feelLabel], ["Color", sel.label]];
+  const delivery = gift ? { label: M.delivery.label, price: 0 } : mattressDelivery();
+  const deliveryWords = gift ? "Free white glove delivery, included with the gift" : freeGloveWords();
   const add = () =>
     cart.add({
       id: M.id,
@@ -88,8 +107,8 @@ export function MattressView({ initialColor }: { initialColor?: string }) {
       price: sz.price,
       qty: 1,
       mode: "As designed",
-      options: [["Size", `${sz.label} (${sz.dims})`], ["Feel", feelLabel], ["Color", sel.label]],
-      delivery: mattressDelivery(),
+      options: lineOptions(),
+      delivery,
     });
 
   // Buy now: straight to Shopify checkout with this bed, skipping the cart. Fires the same AddToCart and
@@ -99,7 +118,7 @@ export function MattressView({ initialColor }: { initialColor?: string }) {
   const buyNow = async () => {
     setBuying(true);
     setBuyError(null);
-    const options: [string, string][] = [["Size", `${sz.label} (${sz.dims})`], ["Feel", feelLabel], ["Color", sel.label]];
+    const options = lineOptions();
     track("AddToCart", {
       content_ids: [M.id],
       content_name: M.title,
@@ -163,7 +182,7 @@ export function MattressView({ initialColor }: { initialColor?: string }) {
         <RatingLink product="ashbury" />
         <div className="pdp-collection">{M.collection}</div>
         <div className="pdp-price"><Price price={sz.price} /></div>
-        <p className="fine delivery">{freeGloveWords() ?? `+ ${fmt(M.delivery.price)} ${M.delivery.label.toLowerCase()}`}</p>
+        <p className="fine delivery">{deliveryWords ?? `+ ${fmt(M.delivery.price)} ${M.delivery.label.toLowerCase()}`}</p>
         <SaleNote />
         <p className="fine price-assure">
           <strong>{M.guaranteeNights}-night trial</strong> with free pickup and a full refund, or a free exchange for the other feel. Or pay over time with Shop Pay Installments, subject to approval.
@@ -173,9 +192,25 @@ export function MattressView({ initialColor }: { initialColor?: string }) {
         </p>
 
         <div className="choices" id={BUY_OPTIONS_ID}>
+          {GIVE_ASHBURY.active && (
+            <OptGroup label="Who it's for" value={gift ? GIVE_ASHBURY.name : ""}>
+              <Pills options={FOR_WHOM} value={gift ? "gift" : "me"} onChange={(id) => setGift(id === "gift")} />
+            </OptGroup>
+          )}
           <OptGroup label="Size" value={`${sz.label} · ${sz.dims}`}>
             <Pills options={M.sizes} value={size} onChange={setSize} />
           </OptGroup>
+          {gift ? (
+            <div className="give-note">
+              <p className="give-note-h">They choose the feel and the color.</p>
+              <p className="fine">
+                Order by {GIVE_ASHBURY.boxOrderBy} and a gift box arrives by Christmas: a swatch of every color, a lock of
+                Living Wool, a horsehair sample and a card to unwrap. In January they choose the color and the feel, and we
+                make their Ashbury and deliver it, white glove, free.{" "}
+                <Link href={GIVE_ASHBURY.path} className="ulink">How it works</Link>
+              </p>
+            </div>
+          ) : (<>
           <OptGroup label="Feel" value={feelLabel}>
             <Pills options={M.feels} value={feel} onChange={setFeel} />
           </OptGroup>
@@ -194,30 +229,35 @@ export function MattressView({ initialColor }: { initialColor?: string }) {
             ))}
           </OptGroup>
           <Link href={`/pages/fabric-swatches?fabric=twill&color=${color}`} className="ulink sw-link">Order free swatches</Link>
+          </>)}
         </div>
 
         <div className="designed">
-          <ShipsFast when="3–4 days" note={`Handmade to order in the USA. ${freeGloveWords() ? `${freeGloveWords()}. Our delivery team will contact you to schedule it once your mattress is made.` : M.shipping}`} />
+          {gift ? (
+            <ShipsFast when="" head="Gift box arrives by Christmas" note={`The gift box arrives by Christmas when you order by ${GIVE_ASHBURY.boxOrderBy}. The mattress is handmade to order in the USA once they choose, and delivered white glove, free.`} />
+          ) : (
+            <ShipsFast when="3–4 days" note={`Handmade to order in the USA. ${freeGloveWords() ? `${freeGloveWords()}. Our delivery team will contact you to schedule it once your mattress is made.` : M.shipping}`} />
+          )}
           {M.available ? (
             <>
-              <button ref={buyRef} className="btn full" onClick={buyNow} disabled={buying}>{buying ? "Taking you to checkout\u2026" : `Buy now \u00b7 ${fmt(salePrice(sz.price))}`}</button>
+              <button ref={buyRef} className="btn full" onClick={buyNow} disabled={buying}>{buying ? "Taking you to checkout\u2026" : `${gift ? "Give it" : "Buy now"} \u00b7 ${fmt(salePrice(sz.price))}`}</button>
               <button className="btn full btn-ghost" onClick={add} disabled={buying}>Add to cart</button>
               {/* Below the buttons (Clarity, Nov 23): the upsell used to sit between the options and Buy now. */}
               <SuiteUpsell sizeId={size} feelId={feel} colorId={color} />
               <BuyAssure ship="days" price={salePrice(sz.price)} />
               {buyError && <p className="fine" role="alert" style={{ color: "var(--err, #b00)", textAlign: "center" }}>{buyError}</p>}
               <PillowAddRow />
-              <p className="fine buy-direct">Goes straight to secure checkout. {freeGloveWords() ?? `+ ${fmt(M.delivery.price)} ${M.delivery.label.toLowerCase()}`}, {M.guaranteeNights}-night trial.</p>
+              <p className="fine buy-direct">Goes straight to secure checkout. {deliveryWords ?? `+ ${fmt(M.delivery.price)} ${M.delivery.label.toLowerCase()}`}, {M.guaranteeNights}-night trial.</p>
               <BuyBoxEmail />
               <TrustRow items={[["hand", "Handmade to order"], ["truck", "White glove delivery"], ["moon", `${M.guaranteeNights}-night trial`]]} />
               <StickyBuy
                 watch={buyRef}
                 photo={sel.photos[0]}
                 name={M.title}
-                summary={`${feelLabel} · ${sz.label} · ${sel.label}`}
+                summary={gift ? `${GIVE_ASHBURY.name} · ${sz.label}` : `${feelLabel} · ${sz.label} · ${sel.label}`}
                 price={salePrice(sz.price)}
                 note="Pay over time with Shop Pay Installments"
-                cta="Buy now"
+                cta={gift ? "Give it" : "Buy now"}
                 onAdd={buyNow}
               />
             </>

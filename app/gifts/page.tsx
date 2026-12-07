@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { GiftsHelp, GiftsHero } from "@/components/gifts-page";
+import { GiftsHelp, GiftsHero, GiveAshburyFeature } from "@/components/gifts-page";
 import { BestFriendsDeal, FurnitureDeal, GiftsDeal, HolidayDelivery, SuiteDeal } from "@/components/holiday-edit";
 import { GIFTS_PATH, giftsActive } from "@/lib/holiday";
 import { getLivePrices } from "@/lib/live-prices";
@@ -32,6 +32,7 @@ export default async function GiftsPage() {
       <GiftsHero />
       <HolidayDelivery />
       <GiftsDeal prices={prices} />
+      <GiveAshburyFeature />
       <SuiteDeal prices={prices} kicker="The big gift" />
       <BestFriendsDeal prices={prices} kicker="For them and the dog" />
       <FurnitureDeal prices={prices} kicker="For the home" title="Give it for Christmas." line="Our furniture is handmade to order and delivered in the new year. Order now and give the news under the tree." />
