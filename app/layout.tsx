@@ -38,7 +38,7 @@ export const metadata: Metadata = {
         description: `${SALE.percent}% off the whole collection, mattresses included. Plus two bundles with free white glove delivery for the mattress. Organic furniture and mattresses, handmade to order in the USA.`,
         images: [{ url: PHOTOS["bf-share"].src, width: 1200, height: 630, alt: "A terracotta Ashbury mattress, a boucle chair and a cream sofa on a rug in an autumn hillside landscape" }],
       }
-    : { type: "website", siteName: "Ashwick Home", title: "Ashwick Home — Made of nature. Built to last.", images: [{ url: PHOTOS["mattress-mocha-bedroom"].src }] },
+    : { type: "website", siteName: "Ashwick Home", title: "Ashwick Home — Made of nature. Built to last.", images: [{ url: PHOTOS["holiday-share"].src, width: 1200, height: 630, alt: "A cream Marlowe sofa on an oak base in a living room with a lit Christmas tree, stockings and a fireplace" }] },
   twitter: { card: "summary_large_image" },
 };
 

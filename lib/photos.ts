@@ -67,6 +67,7 @@ import nookOliveCard from "@/assets/photos/nook-olive-card.jpg";
 import nookOatCard from "@/assets/photos/nook-oat-card.jpg";
 import nookToffeeCard from "@/assets/photos/nook-toffee-card.jpg";
 import bfShare from "@/assets/photos/bf-share.jpg";
+import holidayShare from "@/assets/photos/holiday-share.jpg";
 import pillowStackLedge from "@/assets/photos/pillow-stack-ledge.jpg";
 import pillowStackMeadow from "@/assets/photos/pillow-stack-meadow.jpg";
 // The Pillows page hero (Nov 2026): four pillows stacked on a wooden stool in warm light.
@@ -352,6 +353,7 @@ export const PHOTOS = {
   "nook-oat-card": nookOatCard,
   "nook-toffee-card": nookToffeeCard,
   "bf-share": bfShare,
+  "holiday-share": holidayShare,
   "pillow-stack-ledge": pillowStackLedge,
   "pillow-stack-meadow": pillowStackMeadow,
   "pillows-hero": pillowsHero,
