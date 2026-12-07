@@ -204,9 +204,8 @@ export function MattressView({ initialColor, initialGift }: { initialColor?: str
             <div className="give-note">
               <p className="give-note-h">They choose the feel and the color.</p>
               <p className="fine">
-                Order by {GIVE_ASHBURY.boxOrderBy} and a gift box arrives by Christmas: a swatch of every color, a lock of
-                Living Wool, a horsehair sample and a card to unwrap. In January they choose the color and the feel, and we
-                make their Ashbury and deliver it, white glove, free.{" "}
+                Their gift box holds a swatch of every color, a lock of Living Wool, a horsehair sample and your card. In
+                January they choose the color and the feel, soft or firm, and we make their Ashbury.{" "}
                 <Link href={GIVE_ASHBURY.path} className="ulink">How it works</Link>
               </p>
             </div>
@@ -234,7 +233,7 @@ export function MattressView({ initialColor, initialGift }: { initialColor?: str
 
         <div className="designed">
           {gift ? (
-            <ShipsFast when="" head="Gift box arrives by Christmas" note={`The gift box arrives by Christmas when you order by ${GIVE_ASHBURY.boxOrderBy}. The mattress is handmade to order in the USA once they choose, and delivered white glove, free.`} />
+            <ShipsFast when="" head="Gift box arrives by Christmas" note={`Order by ${GIVE_ASHBURY.boxOrderBy}. Their mattress is handmade to order in the USA once they choose, and delivered white glove, free.`} />
           ) : (
             <ShipsFast when="3–4 days" note={`Handmade to order in the USA. ${freeGloveWords() ? `${freeGloveWords()}. Our delivery team will contact you to schedule it once your mattress is made.` : M.shipping}`} />
           )}
@@ -243,8 +242,9 @@ export function MattressView({ initialColor, initialGift }: { initialColor?: str
               <button ref={buyRef} className="btn full" onClick={buyNow} disabled={buying}>{buying ? "Taking you to checkout\u2026" : `${gift ? "Give it" : "Buy now"} \u00b7 ${fmt(salePrice(sz.price))}`}</button>
               <button className="btn full btn-ghost" onClick={add} disabled={buying}>Add to cart</button>
               {/* Below the buttons (Clarity, Nov 23): the upsell used to sit between the options and Buy now. */}
-              <SuiteUpsell sizeId={size} feelId={feel} colorId={color} />
-              <BuyAssure ship="days" price={salePrice(sz.price)} />
+              {/* A gift ships its box now and the mattress in January: no suite switch, no 3–4 day ship date. */}
+              {!gift && <SuiteUpsell sizeId={size} feelId={feel} colorId={color} />}
+              {!gift && <BuyAssure ship="days" price={salePrice(sz.price)} />}
               {buyError && <p className="fine" role="alert" style={{ color: "var(--err, #b00)", textAlign: "center" }}>{buyError}</p>}
               <PillowAddRow />
               <p className="fine buy-direct">Goes straight to secure checkout. {deliveryWords ?? `+ ${fmt(M.delivery.price)} ${M.delivery.label.toLowerCase()}`}, {M.guaranteeNights}-night trial.</p>

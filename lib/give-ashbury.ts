@@ -14,7 +14,7 @@ export const GIVE_ASHBURY = {
   /** Shown in place of the feel and the color on a gift line, and sent with the order. */
   later: "Recipient chooses in January",
   /** Shown in the cart and sent with the order as the "Gift" line property, so the team knows to send the box now. */
-  orderNote: "Give the Ashbury: gift box ships now, by Christmas. Recipient chooses color and feel in January. Free white glove delivery.",
+  orderNote: "Give the Ashbury · gift box ships now, by Christmas · free white glove delivery",
   /** Offered from today until the end of Christmas Eve (Pacific). */
   until: "2026-12-24T23:59:59-08:00",
   get active() {
