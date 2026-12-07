@@ -1,5 +1,5 @@
 /**
- * Give the Ashbury (Tessa, Dec 7). The mattress as a Christmas gift, past the Dec 10 mattress cutoff:
+ * Give the Ashbury (Tessa, Dec 7): the mattress as a Christmas gift, past the Dec 10 mattress cutoff:
  * the buyer picks the size and pays the full Ashbury price now; a gift box (a swatch of each color, a lock of
  * Living Wool, a horsehair sample and a card) arrives by Christmas; in January the recipient chooses the color
  * and feel, and we make the mattress and deliver it. White glove delivery is free on every gift, even after Dec 10.
