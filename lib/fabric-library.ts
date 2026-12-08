@@ -39,7 +39,7 @@ const visible = PRODUCTS.filter((p) => !p.hidden);
 const usedOn = (f: FabricId) => visible.filter((p) => p.fabrics.includes(f)).map((p) => ({ name: p.name, href: "/products/" + p.id }));
 
 /**
- * A fabric's colors, named as the Marlowe names them where it has a name (Tessa, Dec 8: customers see the Marlowe's color
+ * A fabric's colors, named as the Marlowe names them where it has a name (Tessa, Dec 8: customers see the Marlowe’s color
  * names, not the mill's). The mill's name rides along as `mill` for the swatch request.
  */
 function furnitureColors(f: FabricId): LibraryColor[] {
