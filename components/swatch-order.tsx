@@ -13,7 +13,7 @@ import { track } from "@/lib/pixel";
 
 const MAX_SWATCHES = SWATCH_MAX;
 
-type Swatch = { key: string; fabric: string; label: string; color?: string; photo?: PhotoKey; tex?: string; code?: string; alsoCalled?: string; note?: string };
+type Swatch = { key: string; fabric: string; label: string; color?: string; photo?: PhotoKey; tex?: string; code?: string; alsoCalled?: string; mill?: string; note?: string };
 
 /**
  * The fabric library: every fabric we sell (lib/fabric-library.ts), each with what it is, where it's used and its
@@ -22,7 +22,7 @@ type Swatch = { key: string; fabric: string; label: string; color?: string; phot
 export function SwatchOrder() {
   const params = useSearchParams();
   const all: Swatch[] = FABRIC_LIBRARY.flatMap((F) =>
-    F.colors.map((c) => ({ key: `${F.id}:${c.id}`, fabric: F.id, label: `${F.name} · ${c.label}`, color: c.swatch, photo: c.photo, tex: c.tex, code: c.code, alsoCalled: c.alsoCalled, note: F.colorNote })),
+    F.colors.map((c) => ({ key: `${F.id}:${c.id}`, fabric: F.id, label: `${F.name} · ${c.label}`, color: c.swatch, photo: c.photo, tex: c.tex, code: c.code, alsoCalled: c.alsoCalled, mill: c.mill, note: F.colorNote })),
   );
   // ?fabric=irish&color=flax preselects the swatch the customer was looking at (older ids are mapped).
   const fab = params.get("fabric") ?? "";
@@ -59,7 +59,7 @@ export function SwatchOrder() {
     <form className="swatch-order" onSubmit={onSubmit}>
       <Honeypot />
       <input type="hidden" name="total" value={`Free (${picked.length} swatch${picked.length === 1 ? "" : "es"})`} />
-      <input type="hidden" name="swatches" value={all.filter((s) => picked.includes(s.key)).map((s) => s.label.replace(" · ", ": ") + (s.code ? ` (${s.code})` : "")).join("; ")} />
+      <input type="hidden" name="swatches" value={all.filter((s) => picked.includes(s.key)).map((s) => s.label.replace(" · ", ": ") + (s.mill ? ` [mill color: ${s.mill}]` : "") + (s.code ? ` (${s.code})` : "")).join("; ")} />
       {(["Furniture", "Bedroom"] as const).map((room) => (
         <div key={room} className="fl-room">
           <h2 className="fl-room-h">{room === "Furniture" ? "Furniture fabrics" : "Bedroom fabrics"}</h2>

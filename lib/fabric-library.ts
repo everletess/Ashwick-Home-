@@ -9,7 +9,8 @@ import { MATTRESS, MATTRESS_PATH } from "@/lib/mattress";
 import type { PhotoKey } from "@/lib/photos";
 import { FABRICS, PRODUCTS, type FabricId } from "@/lib/products";
 
-export type LibraryColor = { id: string; label: string; code?: string; swatch?: string; photo?: PhotoKey; tex?: string; alsoCalled?: string };
+/** `mill`: the mill's own color name when `label` is the Marlowe's, sent with swatch requests so the team picks the right one. */
+export type LibraryColor = { id: string; label: string; code?: string; swatch?: string; photo?: PhotoKey; tex?: string; alsoCalled?: string; mill?: string };
 export type LibraryFabric = {
   /** Also the ?fabric= value in links from product pages. */
   id: string;
@@ -37,11 +38,14 @@ const twill = material("organic-cotton");
 const visible = PRODUCTS.filter((p) => !p.hidden);
 const usedOn = (f: FabricId) => visible.filter((p) => p.fabrics.includes(f)).map((p) => ({ name: p.name, href: "/products/" + p.id }));
 
-/** A fabric's colors, with the Marlowe's own name where it has one (same swatch). */
+/**
+ * A fabric's colors, named as the Marlowe names them where it has a name (Tessa, Dec 8: customers see the Marlowe's color
+ * names, not the mill's). The mill's name rides along as `mill` for the swatch request.
+ */
 function furnitureColors(f: FabricId): LibraryColor[] {
   const F = FABRICS[f];
   const marlowe = visible.find((p) => p.id === "marlowe")?.colorNames?.[f] ?? {};
-  return (F.colors ?? []).map((c) => ({ id: c.id, label: c.label, code: c.code, swatch: c.swatch, photo: c.photo, tex: c.photo ? undefined : F.tex, alsoCalled: marlowe[c.id] ? `${marlowe[c.id]} on the Marlowe` : undefined }));
+  return (F.colors ?? []).map((c) => ({ id: c.id, label: marlowe[c.id] ?? c.label, mill: marlowe[c.id] ? c.label : undefined, code: c.code, swatch: c.swatch, photo: c.photo, tex: c.photo ? undefined : F.tex }));
 }
 
 /** Fabrics left off the swatch page for now (Tessa, Nov 20: Belgian Linen). Take an id out to bring it back. */
