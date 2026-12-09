@@ -2552,3 +2552,9 @@ button.chip{cursor:pointer}
 .give-faq dt{font:400 20px/1.3 var(--serif);margin-top:24px}
 .give-faq dd{margin:6px 0 0;font:300 15px/1.6 var(--sans);color:var(--walnut);max-width:62ch}
 @media (max-width:860px){.give-box{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* See it in your space link on furniture pages (components/product-view.tsx) */
+.see-space{margin:14px 0 0}
+.see-space .fine{display:block;margin-top:4px}
+/* See it in your space page */
+.room-wrap{max-width:880px}
+.room-form{max-width:720px;margin:32px auto 0}

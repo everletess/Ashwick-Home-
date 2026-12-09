@@ -2,6 +2,7 @@
 
 import { swatchHref } from "@/lib/fabric-library";
 import { BuyAssure } from "@/components/buy-assure";
+import { ROOM_PREVIEW } from "@/lib/room-preview";
 import { POR_LABEL, usePriceOnRequest } from "@/components/price-on-request";
 import { RequestPricing } from "@/components/request-pricing";
 import Link from "next/link";
@@ -338,6 +339,7 @@ export function ProductView({ id, initialMode }: { id: string; initialMode: Mode
           <span>Made to order</span><span>Handmade in the USA</span>{!por && <span>Pay over time with Shop Pay Installments</span>}
         </div>
         <Link href={swatchHref(fabric, color)} className="ulink">Order free swatches</Link>
+        <p className="see-space"><Link href={`${ROOM_PREVIEW.path}?piece=${p.id}`} className="ulink">See it in your space</Link> <span className="fine">Send us a photo of your room and we&apos;ll show you the {p.name.replace(/^The /, "")} in it, free.</span></p>
       </div>
     </section>
   );
