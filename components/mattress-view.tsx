@@ -185,7 +185,7 @@ export function MattressView({ initialColor, initialGift }: { initialColor?: str
         <p className="fine delivery">{deliveryWords ?? `+ ${fmt(M.delivery.price)} ${M.delivery.label.toLowerCase()}`}</p>
         <SaleNote />
         <p className="fine price-assure">
-          <strong>{M.guaranteeNights}-night trial</strong> with free pickup and a full refund, or a free exchange for the other feel. Or pay over time with Shop Pay Installments, subject to approval.
+          <strong>{M.guaranteeNights}-night trial</strong> with free pickup and a full refund, or a free exchange for the other feel. <strong>{M.warranty}.</strong> Or pay over time with Shop Pay Installments, subject to approval.
         </p>
         <p className="body">
           An all-natural mattress made from nature&apos;s finest materials: organic Living Wool, organic cotton and Swedish horsehair, hand-tufted and made in color. A {M.mattressHeight} mattress with a {M.topperHeight} topper included: {M.combinedHeight} of natural fiber, with no foam and no chemical flame retardants.

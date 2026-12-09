@@ -13,6 +13,7 @@ const FORMS = {
   swatches: "Swatch request",
   "price-request": "Price request",
   "hold-price": "Hold my price",
+  "room-preview": "See it in your space request",
 } as const;
 type FormName = keyof typeof FORMS;
 
