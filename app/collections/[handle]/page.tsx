@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CatalogCard } from "@/components/catalog-card";
 import { HolidayLine } from "@/components/holiday-line";
+import { SeeSpaceStrip } from "@/components/see-space-band";
 import { FilterSort } from "@/components/filter-sort";
 import { GROUP_ORDER, SECTION_LABEL, TABS, itemsFor, type CatalogItem } from "@/lib/catalog";
 
@@ -45,6 +46,7 @@ export default async function CollectionPage({ params }: Props) {
         <h1 className="h1">{meta.title}</h1>
         <p className="body">{meta.description}</p>
         <HolidayLine kind={handle === "sofas" || handle === "chairs" ? "furniture" : handle === "mattress" ? "days" : undefined} />
+        {(handle === "sofas" || handle === "chairs" || handle === "all") && <SeeSpaceStrip />}
       </section>
       <nav className="tabs wrap" aria-label="Collections">
         {TABS.map(([label, h]) => (
