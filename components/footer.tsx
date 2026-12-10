@@ -29,7 +29,7 @@ export function Footer() {
           </div>
           <FootCol
             title="Shop"
-            links={[["All pieces", "/collections/all"], ["Sofas", "/collections/sofas"], ["Chairs", "/collections/chairs"], ["Mattress", "/products/luxury-organic-mattress"], ["Pillows", "/collections/pillows"], ["Bespoke", "/pages/bespoke"], ["Fabric swatches", "/pages/fabric-swatches"], ["Gift card", "/gift-card"]]}
+            links={[["All pieces", "/collections/all"], ["Sofas", "/collections/sofas"], ["Chairs", "/collections/chairs"], ["Mattress", "/products/luxury-organic-mattress"], ["Pillows", "/collections/pillows"], ["Bespoke", "/pages/bespoke"], ["Fabric swatches", "/pages/fabric-swatches"], ["See it in your space", "/pages/see-it-in-your-space"], ["Gift card", "/gift-card"]]}
           />
           <FootCol
             title="Ashwick"
