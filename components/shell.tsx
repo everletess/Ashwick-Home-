@@ -52,6 +52,7 @@ const MENU_SLEEP: [string, string][] = [
 const MENU_LIVING: [string, string][] = [
   ["Sofas", "/collections/sofas"],
   ["Chairs", "/collections/chairs"],
+  ["See it in your space", "/pages/see-it-in-your-space"],
 ];
 /** What the menu search looks through: product and page names. */
 const SEARCH_INDEX: [string, string][] = [
@@ -63,7 +64,7 @@ const SEARCH_INDEX: [string, string][] = [
   ["The Ashbury Dog Bed", "/products/organic-dog-bed"],
   ["The Nook Dog Bed", "/products/nook-dog-bed"],
   ...PRODUCTS.map((p): [string, string] => [p.name, "/products/" + p.id]),
-  ["Bespoke", "/pages/bespoke"], ["Trade", "/pages/trade"], ["Delivery", "/pages/delivery"], ["Care", "/pages/care"],
+  ["Bespoke", "/pages/bespoke"], ["See it in your space", "/pages/see-it-in-your-space"], ["Trade", "/pages/trade"], ["Delivery", "/pages/delivery"], ["Care", "/pages/care"],
   ["FAQs", "/pages/faqs"], ["Returns and terms", "/pages/terms#returns"], ["Black Friday", "/black-friday"], ["Our story", "/pages/our-story"],
 ];
 
@@ -92,6 +93,7 @@ const SLEEP_LINKS: [string, string, string][] = [
 const LIVING_LINKS: [string, string, string][] = [
   ["Sofas", "Sofas and a loveseat", "/collections/sofas"],
   ["Chairs", "Chairs and an ottoman", "/collections/chairs"],
+  ["See it in your space", "Send a photo of your room, free", "/pages/see-it-in-your-space"],
 ];
 const STORY_LINKS: [string, string, string][] = [
   ["Our story", "Why we make what we make", "/pages/our-story"],
