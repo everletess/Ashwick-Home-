@@ -6,6 +6,7 @@ import { Photo } from "@/components/photo";
 import { Newsletter } from "@/components/forms";
 import { Bedroom, Favorites, HandedDown, LivingRoom, ShopTheHome } from "@/components/home-editorial";
 import { OfferBand, SaleHero, StickySuite } from "@/components/bf-push";
+import { SeeSpaceBand } from "@/components/see-space-band";
 import { MATTRESS_PATH } from "@/lib/mattress";
 import { GIFTS_PATH, giftsActive, homeHeroPhoto } from "@/lib/holiday";
 import { SALE } from "@/lib/sale";
@@ -72,6 +73,7 @@ export default function HomePage() {
       {/* During the sale the page opens on the Black Friday brand hero; the usual hero comes back on its own when it ends. */}
       {SALE.active ? <SaleHero /> : <HomeHero />}
       <OfferBand />
+      <SeeSpaceBand />
       <Favorites />
       <Fibers />
       <ShopTheHome />

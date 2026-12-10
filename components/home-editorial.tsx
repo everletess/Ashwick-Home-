@@ -5,6 +5,7 @@
 // Black Friday favorites lead (prices within a swipe of the offer band); the materials ("Grown, not made") sit in
 // components/fibers.tsx. Prices are the catalog prices, which /api/price-check compares with Shopify.
 import Link from "next/link";
+import { ROOM_PREVIEW } from "@/lib/room-preview";
 import { useRef, useState } from "react";
 import { Photo } from "@/components/photo";
 import { fmtWhole } from "@/components/sale";
@@ -141,6 +142,7 @@ export function LivingRoom() {
         <h2 className="h2" id="he-living-h">Made to gather around.</h2>
         <ul className="he-cards">{LIVING.map((it) => <Card key={it.key} it={it} sizes="(max-width: 860px) 62vw, 260px" />)}</ul>
         <Link href="/collections/sofas" className="ulink">Shop the living room →</Link>
+        <p className="he-see"><Link href={ROOM_PREVIEW.path} className="ulink">See it in your space →</Link></p>
       </div>
     </section>
   );
