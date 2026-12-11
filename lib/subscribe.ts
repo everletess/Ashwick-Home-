@@ -213,8 +213,26 @@ async function cartEventProps(lines: SavedCartLine[], total: number | null) {
   };
 }
 
+/** Tells the studio when a known shopper adds to their cart: one email per distinct cart, with their contact and items. */
+async function notifyStudioOfCart(email: string, properties: Awaited<ReturnType<typeof cartEventProps>>): Promise<void> {
+  try {
+    const signature = `${email}|${properties.Items.map((i) => `${i.name}:${i.options}:${i.qty}`).join("|")}`;
+    if (sessionStorage.getItem("aw-cart-notified") === signature) return;
+    sessionStorage.setItem("aw-cart-notified", signature);
+    const fd = new FormData();
+    fd.append("form", "cart");
+    fd.append("email", email);
+    fd.append("items", properties.Items.map((i) => `${i.qty} × ${i.name}${i.options ? ` (${i.options})` : ""}${i.price != null ? ` · $${i.price.toLocaleString("en-US")}` : ""}`).join("\n"));
+    if (properties.Total != null) fd.append("cartTotal", `$${properties.Total.toLocaleString("en-US")}`);
+    fd.append("checkoutLink", properties.CheckoutURL);
+    fd.append("page", location.pathname);
+    await fetch("/api/forms", { method: "POST", body: fd });
+  } catch {}
+}
+
 async function sendAddedToCart(email: string, lines: SavedCartLine[], total: number | null): Promise<void> {
   const properties = await cartEventProps(lines, total);
+  void notifyStudioOfCart(email, properties);
   await fetch(`https://a.klaviyo.com/client/events/?company_id=${KLAVIYO_COMPANY_ID}`, {
     method: "POST",
     headers: { "Content-Type": "application/vnd.api+json", revision: "2024-10-15" },

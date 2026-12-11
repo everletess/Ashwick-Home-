@@ -1,4 +1,5 @@
-// Emails every site form submission to the studio through Resend (https://resend.com).
+// Emails every site form submission to the studio through Resend (https://resend.com), and records it in Klaviyo
+// as a "Submitted Site Form" event as a backup, so no request is lost if an email is filtered or fails.
 // Needs RESEND_API_KEY and a verified sending domain; see README "Forms".
 
 import { STUDIO_EMAIL } from "@/lib/site";
@@ -14,11 +15,16 @@ const FORMS = {
   "price-request": "Price request",
   "hold-price": "Hold my price",
   "room-preview": "See it in your space request",
+  cart: "Added to cart",
 } as const;
 type FormName = keyof typeof FORMS;
 
-const TO = process.env.FORMS_TO ?? STUDIO_EMAIL;
-const FROM = process.env.FORMS_FROM ?? `Ashwick Home <${STUDIO_EMAIL}>`;
+// Notifications go to the shared inbox and straight to Tessa's mailbox. Dec 11, 2026: from Dec 6 the notifications
+// (sent from hello@ to hello@) stopped reaching the inbox although Resend accepted them, so they now come from a
+// separate sender address and also go to a personal mailbox.
+const TO = [...new Set([...(process.env.FORMS_TO ?? STUDIO_EMAIL).split(","), "tessa@ashwickhome.com"].map((a) => a.trim()).filter(Boolean))];
+const FROM = process.env.FORMS_NOTIFY_FROM ?? "Ashwick Website <forms@ashwickhome.com>";
+const KLAVIYO_COMPANY_ID = process.env.NEXT_PUBLIC_KLAVIYO_COMPANY_ID ?? "";
 const RESEND_URL = process.env.RESEND_API_URL ?? "https://api.resend.com/emails";
 // Vercel caps request bodies at 4.5 MB, so attachments must fit under that.
 const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
@@ -35,7 +41,31 @@ const fail = (status: number, error: string) => Response.json({ ok: false, error
 
 /** Setup check: open /api/forms in a browser to see whether email is configured (no secrets are shown). */
 export function GET() {
-  return Response.json({ emailConfigured: !!process.env.RESEND_API_KEY, from: FROM, to: TO });
+  return Response.json({ emailConfigured: !!process.env.RESEND_API_KEY, from: FROM, to: TO, backup: !!KLAVIYO_COMPANY_ID });
+}
+
+/** Backup copy of the submission in Klaviyo (public client API, the same one the site uses for sign-ups). */
+async function logToKlaviyo(form: FormName, email: string, phone: string, fields: Record<string, string>): Promise<boolean> {
+  if (!KLAVIYO_COMPANY_ID || !email) return false;
+  try {
+    const r = await fetch(`https://a.klaviyo.com/client/events/?company_id=${KLAVIYO_COMPANY_ID}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/vnd.api+json", revision: "2024-10-15" },
+      body: JSON.stringify({
+        data: {
+          type: "event",
+          attributes: {
+            metric: { data: { type: "metric", attributes: { name: "Submitted Site Form" } } },
+            profile: { data: { type: "profile", attributes: { email, ...(phone.length === 10 ? { phone_number: `+1${phone}` } : {}) } } },
+            properties: { Form: FORMS[form], ...fields },
+          },
+        },
+      }),
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
 }
 
 export async function POST(req: Request) {
@@ -62,12 +92,16 @@ export async function POST(req: Request) {
   if (phoneOnly && phone.length !== 10) return fail(400, "Please enter a 10-digit US phone number.");
 
   const lines: string[] = [];
+  const fields: Record<string, string> = {};
   const attachments: { filename: string; content: string }[] = [];
   let bytes = 0;
   for (const [name, value] of data) {
     if (name === "form" || name === "_gotcha") continue;
     if (typeof value === "string") {
-      if (value.trim()) lines.push(`${label(name)}: ${value.trim()}`);
+      if (value.trim()) {
+        lines.push(`${label(name)}: ${value.trim()}`);
+        fields[label(name)] = value.trim().slice(0, 2000);
+      }
       continue;
     }
     if (value.size === 0) continue;
@@ -81,13 +115,14 @@ export async function POST(req: Request) {
     });
   }
 
+  const backup = logToKlaviyo(form, email, phone, fields);
   const who = String(data.get("name") ?? [data.get("firstName"), data.get("lastName")].filter(Boolean).join(" ")).trim();
   const res = await fetch(RESEND_URL, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: FROM,
-      to: [TO],
+      to: TO,
       reply_to: email || undefined,
       // The phone goes in the subject so the studio can text back straight from the notification.
       subject: `${FORMS[form]}${who ? ` from ${who}` : ""}${phoneOnly ? ` · ${phone.replace(/(\d{3})(\d{3})(\d{4})/, "($1) $2-$3")}` : ""}`,
@@ -96,9 +131,11 @@ export async function POST(req: Request) {
     }),
   }).catch(() => null);
 
+  const logged = await backup;
   if (!res?.ok) {
     console.error("Form email failed", form, res?.status, res && (await res.text().catch(() => "")));
-    return fail(502, "We couldn't send that just now.");
+    // The Klaviyo copy holds the request, so the customer is not told to try again.
+    if (!logged) return fail(502, "We couldn't send that just now.");
   }
   // Swatch requests are also logged to the tracker sheet (best effort; the studio email above is the backup).
   if (form === "swatches") await logSwatchRequest(data);
