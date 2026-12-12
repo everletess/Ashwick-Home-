@@ -3,7 +3,7 @@
  * and the filter tabs all read from here, so a product is listed once. Order within a group is the order below;
  * ORDER_OVERRIDE (see lib/catalog-order.ts) can re-sort without touching this file.
  */
-import { DOG_BED, NOOK } from "@/lib/dog-bed";
+import { DOG_BED, DOG_BEDS_FOR_SALE, NOOK } from "@/lib/dog-bed";
 import { MATTRESS, MATTRESS_PATH } from "@/lib/mattress";
 import { PILLOW_COVERS, PILLOW_COVER_PHOTOS, PILLOW_PATH, PILLOW_STANDALONE_FILLS, PILLOW_STORY, pillowFromPrice } from "@/lib/pillow";
 import { PRODUCTS, cardPrice, type Product } from "@/lib/products";
@@ -54,7 +54,7 @@ function furniture(id: string, group: Group): CatalogItem | null {
   return { id: p.id, name: p.name, href: "/products/" + p.id, section: "living", group, price: c.price, from: !!c.from, photo: first(p), hover: second(p) };
 }
 
-export const CATALOG: CatalogItem[] = [
+const ALL_ITEMS: CatalogItem[] = [
   // Sleep
   {
     id: "sleep-suite", name: SLEEP_SUITE.name, href: SLEEP_SUITE.path, section: "sleep", group: "bundles", price: m0 + 200, from: true,
@@ -103,19 +103,24 @@ export const CATALOG: CatalogItem[] = [
   ...(["pembroke", "cotswold-chair", "marlowe-chair", "marlowe-ottoman"].map((id) => furniture(id, "chairs")).filter(Boolean) as CatalogItem[]),
 ];
 
+/** Everything on sale. While dog beds are off sale, the beds and the Best Friends Bundle (it includes one) drop out. */
+export const CATALOG: CatalogItem[] = ALL_ITEMS.filter((c) => DOG_BEDS_FOR_SALE || (c.group !== "dog-beds" && c.id !== "best-friends"));
+
 export const SECTION_LABEL: Record<Section, string> = { sleep: "Sleep", living: "Living" };
 export const GROUP_ORDER: Group[] = ["bundles", "ashbury", "pillows", "dog-beds", "sofas", "chairs"];
 
 /** Homepage rows: four each. Bundles only during the sale; after it, the Ashbury family leads. */
 export function homeRows() {
   const byId = (id: string) => CATALOG.find((c) => c.id === id)!;
-  const bedroom = [SALE.active ? byId("sleep-suite") : byId("best-friends"), byId(MATTRESS.id), byId("pillow"), byId(DOG_BED.id)];
+  const bedroom = DOG_BEDS_FOR_SALE
+    ? [SALE.active ? byId("sleep-suite") : byId("best-friends"), byId(MATTRESS.id), byId("pillow"), byId(DOG_BED.id)]
+    : [byId("sleep-suite"), byId(MATTRESS.id), byId("pillow"), byId("pillow-living-wool-horse-hair")];
   const living = ["marlowe", "cotswold", "chatsworth", "pembroke"].map((id) => CATALOG.find((c) => c.id === id)).filter(Boolean) as CatalogItem[];
   return { bedroom, living };
 }
 
 /** Which items a Shop All filter tab shows. */
-export const TABS: [label: string, handle: string, test: (c: CatalogItem) => boolean][] = [
+export const TABS: [label: string, handle: string, test: (c: CatalogItem) => boolean][] = ([
   ["All", "all", () => true],
   ["Bedroom", "bedroom", (c) => c.section === "sleep"],
   ["Pillows", "pillows", (c) => c.group === "pillows"],
@@ -123,7 +128,7 @@ export const TABS: [label: string, handle: string, test: (c: CatalogItem) => boo
   ["Sofas", "sofas", (c) => c.group === "sofas"],
   ["Chairs", "chairs", (c) => c.group === "chairs"],
   ["Bundles", "bundles", (c) => c.group === "bundles"],
-];
+] as [string, string, (c: CatalogItem) => boolean][]).filter(([, h]) => DOG_BEDS_FOR_SALE || h !== "dog-beds");
 
 import { ORDER } from "@/lib/catalog-order";
 

@@ -3,6 +3,15 @@
  */
 import type { PhotoKey } from "@/lib/photos";
 
+/**
+ * Dog beds off sale (Tessa, Dec 12 2026): the pages redirect (next.config.ts), and the beds, the Best Friends Bundle
+ * (it includes the dog bed), their menu links, cards and upsells are hidden. Set to true to bring it all back.
+ */
+export const DOG_BEDS_FOR_SALE = false;
+/** Hrefs that only exist for the dog beds (and the bundle that contains one). */
+export const DOG_BED_ONLY_HREFS = ["/collections/dog-beds", "/products/organic-dog-bed", "/products/nook-dog-bed", "/bundles/best-friends"];
+export const hideDogBedHref = (href: string) => !DOG_BEDS_FOR_SALE && DOG_BED_ONLY_HREFS.some((h) => href.split("?")[0] === h);
+
 export const DOG_BED_PATH = "/products/organic-dog-bed";
 /** Cart / checkout product id, mapped to the Shopify product in app/api/checkout/route.ts. */
 export const DOG_BED_ID = "ashbury-dog-bed";

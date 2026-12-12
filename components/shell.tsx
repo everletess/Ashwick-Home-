@@ -33,7 +33,7 @@ import { GIFTS_PATH, cartHolidayNote, giftsActive, holidayBarLine, type HolidayK
 import { saveCart, normalizePhone } from "@/lib/subscribe";
 import { MATTRESS, MATTRESS_PATH } from "@/lib/mattress";
 import { NewBadge, useNow } from "@/components/bf-push";
-import { DOG_BED_ID, NOOK } from "@/lib/dog-bed";
+import { DOG_BED_ID, NOOK, hideDogBedHref } from "@/lib/dog-bed";
 import { closedNote } from "@/lib/delivery-estimate";
 import { GIVE_ASHBURY, isAshburyGift } from "@/lib/give-ashbury";
 import { ASHBURY_PATH, FURNITURE_MATERIALS_PATH, MATERIALS_PATH } from "@/lib/materials";
@@ -43,19 +43,19 @@ const MATERIAL_LINKS: [string, string, string][] = [
   ["Furniture", "Frames, fills and fabrics", FURNITURE_MATERIALS_PATH],
 ];
 
-const MENU_SLEEP: [string, string][] = [
+const MENU_SLEEP: [string, string][] = ([
   ["The Ashbury", "/products/luxury-organic-mattress"],
   ["Pillows", "/collections/pillows"],
   ["Dog Beds", "/collections/dog-beds"],
   ["Bundles", "/collections/bundles"],
-];
+] as [string, string][]).filter(([, h]) => !hideDogBedHref(h));
 const MENU_LIVING: [string, string][] = [
   ["Sofas", "/collections/sofas"],
   ["Chairs", "/collections/chairs"],
   ["See it in your space", "/pages/see-it-in-your-space"],
 ];
 /** What the menu search looks through: product and page names. */
-const SEARCH_INDEX: [string, string][] = [
+const SEARCH_INDEX: [string, string][] = ([
   ["The Ashbury mattress", "/products/luxury-organic-mattress"],
   ["Pillow: Living Wool + Organic Latex", "/products/pillow-living-wool-latex"],
   ["Pillow: Living Wool + Horsehair", "/products/pillow-living-wool-horsehair"],
@@ -66,7 +66,7 @@ const SEARCH_INDEX: [string, string][] = [
   ...PRODUCTS.map((p): [string, string] => [p.name, "/products/" + p.id]),
   ["Bespoke", "/pages/bespoke"], ["See it in your space", "/pages/see-it-in-your-space"], ["Trade", "/pages/trade"], ["Delivery", "/pages/delivery"], ["Care", "/pages/care"],
   ["FAQs", "/pages/faqs"], ["Returns and terms", "/pages/terms#returns"], ["Black Friday", "/black-friday"], ["Our story", "/pages/our-story"],
-];
+] as [string, string][]).filter(([, h]) => !hideDogBedHref(h));
 
 function MenuSearch() {
   const [q, setQ] = useState("");
@@ -84,12 +84,12 @@ function MenuSearch() {
   );
 }
 
-const SLEEP_LINKS: [string, string, string][] = [
+const SLEEP_LINKS: [string, string, string][] = ([
   ["The Ashbury", "Organic mattress, made in color", "/products/luxury-organic-mattress"],
   ["Pillows", "Three fills, four cover colors", "/collections/pillows"],
   ["Dog Beds", "The Ashbury Dog Bed and The Nook", "/collections/dog-beds"],
-  ["Bundles", "Complete Sleep Suite, Best Friends", "/collections/bundles"],
-];
+  ["Bundles", hideDogBedHref("/bundles/best-friends") ? "The Complete Sleep Suite" : "Complete Sleep Suite, Best Friends", "/collections/bundles"],
+] as [string, string, string][]).filter(([, , h]) => !hideDogBedHref(h));
 const LIVING_LINKS: [string, string, string][] = [
   ["Sofas", "Sofas and a loveseat", "/collections/sofas"],
   ["Chairs", "Chairs and an ottoman", "/collections/chairs"],
@@ -103,10 +103,10 @@ const STORY_LINKS: [string, string, string][] = [
 ];
 const MARLOWE_PHOTO = PRODUCTS.find((p) => p.id === "marlowe")!.photos[0] as PhotoKey;
 
-const MATTRESS_LINKS: [string, string, string][] = [
+const MATTRESS_LINKS: [string, string, string][] = ([
   ["The Ashbury", "Organic mattress, made in color", "/products/luxury-organic-mattress"],
   ["Dog Beds", "The Ashbury and The Nook", "/collections/dog-beds"],
-];
+] as [string, string, string][]).filter(([, , h]) => !hideDogBedHref(h));
 
 /** A header link that opens a small menu on hover or click (Mattress, Materials). */
 function NavMenu({ label, id, links, all, align = "right", feature, labelHref }: { label: string; id: string; links: [string, string, string][]; all?: [string, string]; align?: "left" | "right"; feature?: { photo: PhotoKey; alt: string; href: string; caption: string }; labelHref?: string }) {
