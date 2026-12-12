@@ -8,7 +8,7 @@ import { PHOTOS } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Holiday Gifts",
-  description: "Organic gifts, handmade to order in the USA: pillows and dog beds under $300, the Complete Sleep Suite, and furniture to be handed down. Order-by dates for delivery before Christmas.",
+  description: "Organic gifts, handmade to order in the USA: pillows under $300, the Complete Sleep Suite, and furniture to be handed down. Order-by dates for delivery before Christmas.",
   alternates: { canonical: GIFTS_PATH },
   openGraph: {
     type: "website",

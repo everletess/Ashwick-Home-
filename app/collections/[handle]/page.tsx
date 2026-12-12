@@ -10,8 +10,8 @@ import { GROUP_ORDER, SECTION_LABEL, TABS, itemsFor, type CatalogItem } from "@/
 type Props = { params: Promise<{ handle: string }> };
 
 const META: Record<string, { title: string; description: string }> = {
-  all: { title: "Shop all", description: "Bundles, the Ashbury mattress, pillows, dog beds, sofas and chairs. Everything handmade to order in the USA." },
-  bedroom: { title: "For the bedroom", description: "The Ashbury, pillows, dog beds and bundles, handmade to order in the USA." },
+  all: { title: "Shop all", description: "Bundles, the Ashbury mattress, pillows, sofas and chairs. Everything handmade to order in the USA." },
+  bedroom: { title: "For the bedroom", description: "The Ashbury, pillows and bundles, handmade to order in the USA." },
   bundles: { title: "Bundles", description: "The Complete Sleep Suite and the Best Friends Bundle." },
   sofas: { title: "Sofas", description: "Organic sofas and a loveseat in linen, wool and cotton on solid hardwood frames, each made to order by hand in the USA." },
   chairs: { title: "Chairs", description: "Organic lounge chairs and an ottoman in linen, wool and cotton on solid hardwood frames, each made to order by hand in the USA." },
