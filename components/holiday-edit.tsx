@@ -13,7 +13,7 @@ import { Photo } from "@/components/photo";
 import { fmtWhole } from "@/components/sale";
 import { SwipeGallery, type GalleryShot } from "@/components/swipe-gallery";
 import type { LivePrices } from "@/lib/live-prices";
-import { DOG_BED, NOOK } from "@/lib/dog-bed";
+import { DOG_BED, DOG_BEDS_FOR_SALE, NOOK } from "@/lib/dog-bed";
 import { MATTRESS, MATTRESS_PATH } from "@/lib/mattress";
 import type { PhotoKey } from "@/lib/photos";
 import { PILLOW_PATH } from "@/lib/pillow";
@@ -82,7 +82,7 @@ export function HolidayHero() {
 
 /* ---------- 3 · Sticky deals bar ---------- */
 
-const TABS: [string, string][] = [["sleep-suite", "The Sleep Suite"], ["best-friends", "The Best Friends Bundle"], ["furniture", "Furniture"], ["gifts", "Gifts"]];
+const TABS: [string, string][] = ([["sleep-suite", "The Sleep Suite"], ["best-friends", "The Best Friends Bundle"], ["furniture", "Furniture"], ["gifts", "Gifts"]] as [string, string][]).filter(([id]) => DOG_BEDS_FOR_SALE || id !== "best-friends");
 
 export function DealsBar() {
   const [active, setActive] = useState(TABS[0][0]);
@@ -194,6 +194,7 @@ export function SuiteDeal({ prices, kicker }: { prices: LivePrices; kicker?: str
 /* ---------- 5 · No. 2, the Best Friends Bundle ---------- */
 
 export function BestFriendsDeal({ prices, kicker }: { prices: LivePrices; kicker?: string }) {
+  if (!DOG_BEDS_FOR_SALE) return null;
   const [size, setSize] = useState("queen");
   const [dog, setDog] = useState(DOG_BED.sizes.find((z) => z.id === "medium")?.id ?? DOG_BED.sizes[0].id);
   const m = prices.mattress[size] ?? MATTRESS.sizes[0].price;
@@ -318,13 +319,13 @@ export function GiftsDeal({ prices }: { prices: LivePrices }) {
     { key: "dog", name: DOG_BED.title, href: DOG_BED.path, photo: "dog-bed-sorrel-card", list: minOf(prices.dogBed), quick: { kind: "dog-bed" } },
     { key: "nook", name: NOOK.title, href: NOOK.path, photo: "holiday-nook", list: minOf(prices.nook), quick: { kind: "nook" } },
   ];
-  const gifts = [pillow, ...dogs].filter((g) => salePrice(g.list) < 300);
+  const gifts = [pillow, ...(DOG_BEDS_FOR_SALE ? dogs : [])].filter((g) => salePrice(g.list) < 300);
   return (
     <section className="hx-gifts hx-oat" id="gifts" aria-labelledby="hx-gifts-h">
       <div className="hx-gifts-band"><Photo src={HOLIDAY_PHOTOS.gifts.photo} label={HOLIDAY_PHOTOS.gifts.alt} fill sizes="100vw" /></div>
       <div className="wrap hx-gifts-head">
         <h2 className="hx-h2" id="hx-gifts-h">Gifts under $300</h2>
-        <p className="hx-line">Pillows ship in 1–2 business days. Dog beds usually in 3–4 business days.</p>
+        <p className="hx-line">{DOG_BEDS_FOR_SALE ? "Pillows ship in 1–2 business days. Dog beds usually in 3–4 business days." : "Pillows ship in 1–2 business days."}</p>
       </div>
       <ul className="hx-rail">{gifts.map((g) => <GiftCard key={g.key} g={g} />)}</ul>
     </section>
@@ -347,7 +348,7 @@ export function HolidayDelivery() {
             {lines.map((l) => <li key={l.what}><span>{l.what}</span><strong>{day(l.by)}</strong></li>)}
           </ul>
         )}
-        <p className="hx-deliv-s">Mattresses ship in 3–4 days and dog beds usually in 3–4 business days, or choose Express ($50, 1–2 business days in transit) at checkout. Pillows ship in 1–2 business days. Custom pieces take 8–12 weeks.</p>
+        <p className="hx-deliv-s">Mattresses ship in 3–4 days{DOG_BEDS_FOR_SALE && " and dog beds usually in 3–4 business days"}, or choose Express ($50, 1–2 business days in transit) at checkout. Pillows ship in 1–2 business days. Custom pieces take 8–12 weeks.</p>
         <Link href="/pages/delivery" className="hx-deliv-l">Delivery details →</Link>
       </div>
     </section>

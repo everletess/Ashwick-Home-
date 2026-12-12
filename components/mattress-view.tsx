@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/cart";
 import { ShipsFast, TrustRow } from "@/components/buy-icons";
 import { DogBedTeaser } from "@/components/dog-bed";
+import { DOG_BEDS_FOR_SALE } from "@/lib/dog-bed";
 import { BuyBoxEmail } from "@/components/buy-box-email";
 import { BUY_OPTIONS_ID, StickyBuy } from "@/components/sticky-buy";
 import { Photo } from "@/components/photo";
@@ -173,7 +174,7 @@ export function MattressView({ initialColor, initialGift }: { initialColor?: str
         </div>
         {zoom != null && <Lightbox items={gallery} start={zoom} onClose={() => setZoom(null)} />}
         {/* Beside the gallery on wide screens; below the buy box on phones (the second copy). */}
-        <div className="teaser-wide"><DogBedTeaser /></div>
+        {DOG_BEDS_FOR_SALE && <div className="teaser-wide"><DogBedTeaser /></div>}
       </div>
 
       <div className="info">
@@ -279,7 +280,7 @@ export function MattressView({ initialColor, initialGift }: { initialColor?: str
 
         <Link href="/pages/bespoke#mattresses" className="ulink">Request a custom size</Link>
         <Link href={GUARANTEE_PATH} className="ulink">Guarantee &amp; warranty</Link>
-        <div className="teaser-narrow"><DogBedTeaser /></div>
+        {DOG_BEDS_FOR_SALE && <div className="teaser-narrow"><DogBedTeaser /></div>}
       </div>
     </section>
   );

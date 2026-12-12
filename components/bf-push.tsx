@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { QuickAddSheet } from "@/components/catalog-card";
 import { Photo } from "@/components/photo";
 import { Price, fmtWhole } from "@/components/sale";
-import { DOG_BED, NOOK } from "@/lib/dog-bed";
+import { DOG_BED, DOG_BEDS_FOR_SALE, NOOK } from "@/lib/dog-bed";
 import { GIFTS_PATH, giftsActive, homeHeroPhoto } from "@/lib/holiday";
 import { MATTRESS } from "@/lib/mattress";
 import { PILLOW_PATH, PILLOW_STANDALONE_FILLS, PILLOW_STORY, pillowFromPrice } from "@/lib/pillow";
@@ -160,7 +160,7 @@ export function MiniGroup({ id, title, items = [], pillows }: { id: string; titl
 
 export function GiftsRow({ id }: { id?: string }) {
   if (!giftsShowing()) return null;
-  const gifts = [...PILLOW_MINIS, ...DOG_MINIS].filter((g) => salePrice(g.from) < 300);
+  const gifts = [...PILLOW_MINIS, ...(DOG_BEDS_FOR_SALE ? DOG_MINIS : [])].filter((g) => salePrice(g.from) < 300);
   return (
     <section className="gifts" id={id}>
       <div className="wrap gifts-head">

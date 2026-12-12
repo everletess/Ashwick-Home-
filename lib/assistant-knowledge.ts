@@ -6,7 +6,7 @@
  */
 import { BESPOKE_PATH, BESPOKE_REPLY } from "@/lib/bespoke";
 import { ASHBURY_GROUPS, ASHBURY_PATH, FURNITURE_GROUPS, FURNITURE_MATERIALS_PATH, type MaterialGroup } from "@/lib/materials";
-import { DOG_BED } from "@/lib/dog-bed";
+import { DOG_BED, DOG_BEDS_FOR_SALE } from "@/lib/dog-bed";
 import { GUARANTEE_PATH, MATTRESS, MATTRESS_PATH } from "@/lib/mattress";
 import { FABRICS, LEAD_TIMES, PRODUCTS, cardPrice, colorsFor, fmt } from "@/lib/products";
 import { STUDIO_EMAIL, STUDIO_PHONE } from "@/lib/site";
@@ -73,8 +73,9 @@ Changes and cancellations: any order can be changed or cancelled for a full refu
 Furniture returns: every piece is made to order. Pieces ordered as designed, without customization, can be returned within 14 days of delivery in original, unused condition; the refund is reduced by return shipping and a 15% restocking fee. Email us to arrange it first. Final sale unless they arrive damaged: customized furniture, custom-size mattresses, Bespoke commissions and fabric swatches.
 Delivery: within the contiguous United States. If anything arrives damaged, email ${STUDIO_EMAIL} with photos within 5 business days of delivery and we repair or replace it at no cost. Warranty repairs and replacements are free; the customer covers shipping to and from the workshop.
 
-THE ASHBURY DOG BED (${SITE}/products/organic-dog-bed)
-Handmade to order in the USA from GOTS and OEKO-TEX certified materials: organic cotton, Living Wool and cashmere, in a 100% organic cotton twill cover. Sizes and prices: ${DOG_BED.sizes.map((z) => `${z.label} ${z.dims} ${fmt(z.price)}`).join("; ")}. Colors, same price: Fleece, Flint, Flax and Sorrel, matching the Ashbury. Usually ships within 3–4 business days, free delivery (the workshop is closed Nov 26–27, 2026 for Thanksgiving; those days don't count). 14-day returns on unused beds; return shipping is paid by the customer; returned dog beds are donated. 1-year warranty against defects in materials and workmanship. It is not covered by the 100-night mattress guarantee or the lifetime furniture warranty. The 15% welcome code ASHWICK15 applies.
+${DOG_BEDS_FOR_SALE ? `THE ASHBURY DOG BED (${SITE}/products/organic-dog-bed)
+Handmade to order in the USA from GOTS and OEKO-TEX certified materials: organic cotton, Living Wool and cashmere, in a 100% organic cotton twill cover. Sizes and prices: ${DOG_BED.sizes.map((z) => `${z.label} ${z.dims} ${fmt(z.price)}`).join("; ")}. Colors, same price: Fleece, Flint, Flax and Sorrel, matching the Ashbury. Usually ships within 3–4 business days, free delivery (the workshop is closed Nov 26–27, 2026 for Thanksgiving; those days don't count). 14-day returns on unused beds; return shipping is paid by the customer; returned dog beds are donated. 1-year warranty against defects in materials and workmanship. It is not covered by the 100-night mattress guarantee or the lifetime furniture warranty. The 15% welcome code ASHWICK15 applies.` : `DOG BEDS
+The Ashbury Dog Bed and the Nook Dog Bed are not available right now. If asked, say they are off the site for now and offer the Ashbury mattress and pillows; for an existing dog bed order, give the studio contact.`}
 
 MATTRESS MATERIALS (${SITE}${ASHBURY_PATH})
 ${materials(ASHBURY_GROUPS)}

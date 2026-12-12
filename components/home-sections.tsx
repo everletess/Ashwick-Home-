@@ -3,7 +3,7 @@ import { NewBadge } from "@/components/bf-push";
 import { Photo } from "@/components/photo";
 import { CatalogCard } from "@/components/catalog-card";
 import { homeRows, type CatalogItem } from "@/lib/catalog";
-import { DOG_BED } from "@/lib/dog-bed";
+import { DOG_BED, DOG_BEDS_FOR_SALE, hideDogBedHref } from "@/lib/dog-bed";
 import { MATTRESS, MATTRESS_PATH } from "@/lib/mattress";
 import { PILLOW_PATH } from "@/lib/pillow";
 import { getProduct } from "@/lib/products";
@@ -19,15 +19,16 @@ const first = (id: string): PhotoKey => {
 
 /** Shop by category: a swipeable row of 4:5 tiles on a phone (a peek of the next one), a row of six on desktop. */
 export function CategoryRail() {
-  const tiles: { name: string; href: string; photo: PhotoKey; alt: string }[] = [
+  const all: { name: string; href: string; photo: PhotoKey; alt: string }[] = [
     { name: "Sofas", href: "/collections/sofas", photo: first("marlowe"), alt: "The Marlowe sofa" },
     { name: "Chairs", href: "/collections/chairs", photo: first("pembroke"), alt: "The Pembroke chair" },
     { name: "The Ashbury", href: MATTRESS_PATH, photo: "mattress-room-flint", alt: "The Ashbury mattress in Flint on a light oak bed in a sunlit bedroom" },
-    ...(SALE.active ? [{ name: "Sleep Suite", href: SLEEP_SUITE.path, photo: "mattress-room-fleece" as PhotoKey, alt: "The Ashbury in Fleece on a light oak bed with two pillows" }] : []),
+    ...(SALE.active || !DOG_BEDS_FOR_SALE ? [{ name: "Sleep Suite", href: SLEEP_SUITE.path, photo: "mattress-room-fleece" as PhotoKey, alt: "The Ashbury in Fleece on a light oak bed with two pillows" }] : []),
     { name: "Pillows", href: PILLOW_PATH, photo: "pillow-covers", alt: "Two cream pillows on a travertine ledge beside a stack of removable covers in Sorrel, Fleece, Flint and Flax" },
     { name: "Dog Beds", href: "/collections/dog-beds", photo: "dog-bed-sorrel-card", alt: "The Ashbury Dog Bed in Sorrel" },
     ...(SALE.active ? [{ name: "Gifts under $300", href: SALE.path + "#gifts", photo: "pillow-stack-ledge" as PhotoKey, alt: "A stack of Ashwick pillows on a stone ledge" }] : [{ name: "Bespoke", href: "/pages/bespoke", photo: "bespoke-hero" as PhotoKey, alt: "Ashwick Bespoke" }]),
   ];
+  const tiles = all.filter((t) => !hideDogBedHref(t.href));
   return (
     <section className="home-cats" aria-label="Shop by category">
       <div className="wrap">

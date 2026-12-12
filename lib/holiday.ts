@@ -1,4 +1,5 @@
 import type { PhotoKey } from "@/lib/photos";
+import { DOG_BEDS_FOR_SALE } from "@/lib/dog-bed";
 
 /**
  * The holiday look (Tessa, Nov 25 2026: "to make it more festive"): the homepage hero becomes the decorated living room
@@ -31,13 +32,17 @@ export type HolidayKind = "days" | "dog-bed" | "pillow" | "furniture";
  * The last day to order for delivery before Christmas, by category (Tessa, Nov 5). End of day, Pacific. Each date
  * drops off the site on its own once it has passed.
  */
-export const HOLIDAY_ORDER_BY: { what: string; kinds: HolidayKind[]; by: string; express?: true }[] = [
+const ALL_ORDER_BY: { what: string; kinds: HolidayKind[]; by: string; express?: true }[] = [
   { what: "Furniture", kinds: ["furniture"], by: "2026-11-23T23:59:59-08:00" },
   { what: "Mattresses and dog beds", kinds: ["days", "dog-bed"], by: "2026-12-10T23:59:59-08:00" },
   // Tessa, Dec 3: dog beds can still make Christmas with the $50 Express rate (Shopify, General profile, 1–2 business days).
   { what: "Dog beds with express shipping", kinds: ["dog-bed"], by: "2026-12-15T23:59:59-08:00", express: true },
   { what: "Pillows", kinds: ["pillow"], by: "2026-12-19T23:59:59-08:00" },
 ];
+/** While dog beds are off sale, the dog-bed-only line (express) drops off and "Mattresses and dog beds" reads "Mattresses". */
+export const HOLIDAY_ORDER_BY = DOG_BEDS_FOR_SALE
+  ? ALL_ORDER_BY
+  : ALL_ORDER_BY.filter((l) => l.kinds.some((k) => k !== "dog-bed")).map((l) => ({ ...l, what: l.what.replace(" and dog beds", "") }));
 
 /** "Dec 10" */
 export const holidayDay = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Los_Angeles" });

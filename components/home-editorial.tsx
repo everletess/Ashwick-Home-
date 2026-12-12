@@ -9,7 +9,7 @@ import { ROOM_PREVIEW } from "@/lib/room-preview";
 import { useRef, useState } from "react";
 import { Photo } from "@/components/photo";
 import { fmtWhole } from "@/components/sale";
-import { DOG_BED, NOOK } from "@/lib/dog-bed";
+import { DOG_BED, DOG_BEDS_FOR_SALE, NOOK } from "@/lib/dog-bed";
 import { GIFTS_PATH, WINTER_ROOM_BY_COLOR, giftsActive, holidayActive, holidayCardPhoto } from "@/lib/holiday";
 import { MATTRESS, MATTRESS_PATH } from "@/lib/mattress";
 import { PILLOW_PATH, pillowFromPrice } from "@/lib/pillow";
@@ -40,7 +40,7 @@ export function ShopTheHome() {
         <h2 className="eyebrow he-eyebrow" id="he-rooms-h">Shop the home</h2>
         <ul className="he-rooms-grid">
           {/* Through Christmas the Gifts tile opens the Holiday Gifts page, on the Nook by the fire. */}
-          {ROOMS.map((r) => (holidayActive() && HOLIDAY_ROOMS[r.name] ? { ...r, ...HOLIDAY_ROOMS[r.name], pos: undefined } : r)).map((r) => (r.name === "Gifts" && giftsActive() ? { ...r, href: GIFTS_PATH, photo: "holiday-nook" as PhotoKey, alt: "A dog asleep in the Nook Dog Bed in Olive by a lit fireplace hung with garland" } : r)).map((r) => (
+          {ROOMS.map((r) => (holidayActive() && HOLIDAY_ROOMS[r.name] ? { ...r, ...HOLIDAY_ROOMS[r.name], pos: undefined } : r)).map((r) => (r.name === "Gifts" && giftsActive() ? (DOG_BEDS_FOR_SALE ? { ...r, href: GIFTS_PATH, photo: "holiday-nook" as PhotoKey, alt: "A dog asleep in the Nook Dog Bed in Olive by a lit fireplace hung with garland" } : { ...r, href: GIFTS_PATH }) : r)).map((r) => (
             <li key={r.name}>
               <Link href={r.href} className="he-room">
                 <span className="he-room-img"><Photo src={r.photo} label={r.alt} fill sizes="(max-width: 860px) 100vw, 640px" className={r.pos ? "he-pos-right" : undefined} /></span>
@@ -69,7 +69,8 @@ const ASHBURY = (photo: PhotoKey): Pick => ({ key: "ashbury", name: MATTRESS.tit
 const PILLOW: Pick = { key: "pillow", name: "The Ashwick Pillow", href: PILLOW_PATH, photo: "pillow-stack-ledge", price: pillowFromPrice("organic-cotton") };
 const DOG: Pick = { key: "dog", name: DOG_BED.title, href: DOG_BED.path, photo: "dog-bed-sorrel-card", price: minOf(DOG_BED.sizes) };
 const NOOK_PICK: Pick = { key: "nook", name: NOOK.title, href: NOOK.path, photo: "nook-olive-card", price: minOf(NOOK.sizes) };
-const picks = (xs: (Pick | null)[]) => xs.filter(Boolean) as Pick[];
+/** Drops empty picks, and the dog beds while they are off sale. */
+const picks = (xs: (Pick | null)[]) => xs.filter((x) => x && (DOG_BEDS_FOR_SALE || (x.key !== "dog" && x.key !== "nook"))) as Pick[];
 
 function Card({ it, sizes = "(max-width: 860px) 62vw, 300px" }: { it: Pick; sizes?: string }) {
   const por = usePriceOnRequest().has(it.key);
@@ -126,7 +127,7 @@ export function Favorites() {
 /* ---------- 5 · The Living Room ---------- */
 
 const LIVING = picks(["marlowe", "cotswold", "chatsworth", "pembroke"].map((id) => furniture(id)));
-const BEDROOM = [ASHBURY("mattress-room-fleece-clean"), PILLOW, DOG, NOOK_PICK];
+const BEDROOM = picks([ASHBURY("mattress-room-fleece-clean"), PILLOW, DOG, NOOK_PICK]);
 
 export function LivingRoom() {
   return (

@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { hideDogBedHref } from "@/lib/dog-bed";
 
 type Sort = "featured" | "low" | "high";
-const TABS: [string, string][] = [["All", "/collections/all"], ["Bedroom", "/collections/bedroom"], ["Pillows", "/collections/pillows"], ["Dog Beds", "/collections/dog-beds"], ["Sofas", "/collections/sofas"], ["Chairs", "/collections/chairs"], ["Bundles", "/collections/bundles"]];
+const TABS: [string, string][] = ([["All", "/collections/all"], ["Bedroom", "/collections/bedroom"], ["Pillows", "/collections/pillows"], ["Dog Beds", "/collections/dog-beds"], ["Sofas", "/collections/sofas"], ["Chairs", "/collections/chairs"], ["Bundles", "/collections/bundles"]] as [string, string][]).filter(([, h]) => !hideDogBedHref(h));
 
 /**
  * A sticky "Filter · Sort" pill that opens a bottom sheet: category, sort by price, and "Ships fast" (made to order and shipped

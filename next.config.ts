@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { DOG_BEDS_FOR_SALE } from "./lib/dog-bed";
 
 const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
@@ -22,7 +23,20 @@ const nextConfig: NextConfig = {
       { source: "/:shop(\\d+)/checkouts/:path*", destination: "https://1j0scj-ce.myshopify.com/:shop/checkouts/:path*", permanent: false },
       // The Wren dog bed was renamed the Nook.
       { source: "/products/wren-dog-bed", destination: "/products/nook-dog-bed", permanent: true },
-    ];
+    ].concat(
+      DOG_BEDS_FOR_SALE
+        ? []
+        : // Dog beds off sale (Tessa, Dec 12): their pages go to the Bedroom collection, the Best Friends Bundle to the
+          // Sleep Suite. Temporary, so they come back cleanly (lib/dog-bed.ts, DOG_BEDS_FOR_SALE).
+          [
+            { source: "/collections/dog-beds", destination: "/collections/bedroom", permanent: false },
+            { source: "/products/organic-dog-bed", destination: "/collections/bedroom", permanent: false },
+            { source: "/products/ashbury-dog-bed", destination: "/collections/bedroom", permanent: false },
+            { source: "/products/nook-dog-bed", destination: "/collections/bedroom", permanent: false },
+            { source: "/products/wren-dog-bed", destination: "/collections/bedroom", permanent: false },
+            { source: "/bundles/best-friends", destination: "/bundles/sleep-suite", permanent: false },
+          ],
+    );
   },
 };
 

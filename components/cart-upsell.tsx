@@ -8,7 +8,7 @@ import { QuickAddSheet } from "@/components/catalog-card";
 import { useState } from "react";
 import { bundleIdOf, useCart, type CartLine } from "@/components/cart";
 import { SALE, SLEEP_SUITE, salePrice, sleepSuiteLines, suiteVsAshbury } from "@/lib/sale";
-import { DOG_BED, NOOK } from "@/lib/dog-bed";
+import { DOG_BED, DOG_BEDS_FOR_SALE, NOOK } from "@/lib/dog-bed";
 import { MATTRESS } from "@/lib/mattress";
 import { PILLOW_ID, PILLOW_PATH } from "@/lib/pillow";
 import { fmt } from "@/lib/products";
@@ -69,7 +69,7 @@ export function CartUpsell({ items, onNavigate }: { items: CartLine[]; onNavigat
   // A dog bed on its own: two pillows for the owner make it a set (the step toward a $1,000 order).
   const hasDogBed = items.some((i) => i.id === DOG_BED.id || i.id === NOOK.id);
   if (hasDogBed && !items.some((i) => i.id === PILLOW_ID)) return <ExtraPillows label="Two pillows for you, too" />;
-  if (!onlyPillows) return null;
+  if (!onlyPillows || !DOG_BEDS_FOR_SALE) return null;
   const gifts = [DOG_BED, NOOK].filter((b) => !items.some((i) => i.id === b.id));
   return (
     <div className={styles.wrap}>
