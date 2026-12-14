@@ -2386,6 +2386,7 @@ button.chip{cursor:pointer}
 .ba-call a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
 .hx-pay{margin:4px 0 0;font:300 13px/1.45 var(--sans);opacity:.85}
 .sw-consent{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;font:300 13px/1.5 var(--sans);color:var(--walnut)}.sw-consent input{margin-top:3px;flex:none;width:18px;height:18px}
+.sw-email-note{grid-column:1/-1;font:300 12px/1.5 var(--sans);color:var(--walnut);margin:-4px 0 0;text-align:center}
 /* ===== Fabric library and free swatches (/pages/fabric-swatches) ===== */
 .fl-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .fl-jump a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--hair);font:400 13px var(--sans);color:var(--ink)}
