@@ -124,6 +124,7 @@ export function SwatchOrder() {
         <label className="full"><span className="eyebrow">Anything we should know?</span><textarea name="notes" rows={3} placeholder="The piece you're considering, the room it's for" /></label>
         <FormError message={error} />
         <button className="btn full" type="submit" disabled={sending}>{sending ? "Sending…" : "Send my free swatches"}</button>
+        <p className="sw-email-note">We&apos;ll email you when your swatches are on the way, with a few ideas for choosing. Unsubscribe anytime.</p>
       </div>
     </form>
   );
