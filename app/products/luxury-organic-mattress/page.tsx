@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Ashbury — An Organic Mattress Made From Nature",
     description: "Horsehair · Living Wool · GOTS organic cotton · cashmere. Four colours. Handmade to order in the USA. From $3,800.",
-    images: [PHOTOS["mattress-mocha-bedroom"].src],
+    images: [PHOTOS["mattress-room-sorrel"].src],
     type: "website",
   },
   alternates: { canonical: "/products/luxury-organic-mattress" },

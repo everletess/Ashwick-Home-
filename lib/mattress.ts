@@ -52,8 +52,8 @@ export const MATTRESS = {
     { id: "dove", label: "Flint", swatch: "mattress-swatch-dove", photos: ["mattress-room-flint", "mattress-studio-dove"], cutaway: "mattress-cutaway-flint", layers: "mattress-layers-flint", alt: "The Ashbury in Flint" },
     // Moss (khaki) was retired in Oct 2026; its photos are kept, unused.
     // Was "Hazel" (and before that "Safari"); the brown Hazel photos are kept, unused.
-    { id: "safari", label: "Flax", swatch: "mattress-swatch-safari", photos: ["mattress-room-flax", "mattress-studio-safari", "mattress-safari-room"], cutaway: "mattress-cutaway-flax", layers: "mattress-layers-flax", alt: "The Ashbury in Flax" },
-    { id: "mocha", label: "Sorrel", swatch: "mattress-swatch-mocha", photos: ["mattress-room-sorrel", "mattress-studio-mocha", "mattress-mocha-room"], cutaway: "mattress-cutaway", layers: "mattress-layers-sorrel", alt: "The Ashbury in Sorrel" },
+    { id: "safari", label: "Flax", swatch: "mattress-swatch-safari", photos: ["mattress-room-flax", "mattress-studio-safari"], cutaway: "mattress-cutaway-flax", layers: "mattress-layers-flax", alt: "The Ashbury in Flax" },
+    { id: "mocha", label: "Sorrel", swatch: "mattress-swatch-mocha", photos: ["mattress-room-sorrel", "mattress-studio-mocha"], cutaway: "mattress-cutaway", layers: "mattress-layers-sorrel", alt: "The Ashbury in Sorrel" },
   ] satisfies MattressColor[],
   /** Color selected when the page opens (its first photo leads the gallery and the social preview). */
   defaultColor: "mocha",

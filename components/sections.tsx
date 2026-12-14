@@ -35,7 +35,7 @@ export function MattressCard({ custom }: { custom?: boolean }) {
   return (
     <Link href={MATTRESS_PATH} className="card" data-price={from} data-name={M.title} data-fast="1">
       <div className="card-img">
-        <Photo src="mattress-mocha-room" label={`${M.title} in Sorrel`} fill sizes={CARD_SIZES} />
+        <Photo src="mattress-room-sorrel" label={`${M.title} in Sorrel`} fill sizes={CARD_SIZES} />
         <Photo src="mattress-studio-mocha" label={`${M.title} in Sorrel`} className="alt" fill sizes={CARD_SIZES} />
         {!custom && <SaleTag />}
         <span className="card-cta">{custom ? "Customize" : "Shop now"}</span>

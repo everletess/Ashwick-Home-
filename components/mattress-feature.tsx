@@ -17,7 +17,7 @@ export function MattressFeature() {
     <section className="m-feature">
       <Link href={href} className="m-feature-img" aria-label={`${MATTRESS.title}, shown in ${sel.label}`}>
         {MATTRESS.colors.map((c) => (
-          <Photo key={c.id} src={c.id === "mocha" ? "mattress-mocha-bedroom" : c.photos[0]} label={`${MATTRESS.title} in ${c.label}, shown in a sunlit bedroom.`} className={c.id === color ? "on" : undefined} sizes="(max-width: 960px) 100vw, 50vw" />
+          <Photo key={c.id} src={c.photos[0]} label={`${MATTRESS.title} in ${c.label}, shown in a bedroom.`} className={c.id === color ? "on" : undefined} sizes="(max-width: 960px) 100vw, 50vw" />
         ))}
       </Link>
       <div className="m-feature-t">
