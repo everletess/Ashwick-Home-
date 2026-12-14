@@ -44,6 +44,9 @@ export function GET() {
   return Response.json({ emailConfigured: !!process.env.RESEND_API_KEY, from: FROM, to: TO, backup: !!KLAVIYO_COMPANY_ID });
 }
 
+/** The swatch list as the customer should see it: no mill codes "(FA154)" or "[mill color: Cream]", for the swatch emails. */
+const customerSwatchList = (s: string) => s.replace(/\s*\([^)]*\)/g, "").replace(/\s*\[[^\]]*\]/g, "").replace(/\s*;\s*/g, " · ").trim();
+
 /** Name and mailing address onto the Klaviyo profile, so follow-up emails can greet people by first name (swatch flow). */
 function profileExtras(f: Record<string, string>) {
   const name = (f["Name"] || [f["First name"], f["Last name"]].filter(Boolean).join(" ")).trim().split(/\s+/).filter(Boolean);
@@ -71,7 +74,7 @@ async function logToKlaviyo(form: FormName, email: string, phone: string, fields
           attributes: {
             metric: { data: { type: "metric", attributes: { name: "Submitted Site Form" } } },
             profile: { data: { type: "profile", attributes: { email, ...(phone.length === 10 ? { phone_number: `+1${phone}` } : {}), ...profileExtras(fields) } } },
-            properties: { Form: FORMS[form], ...fields },
+            properties: { Form: FORMS[form], ...fields, ...(fields["Swatches"] ? { SwatchList: customerSwatchList(fields["Swatches"]) } : {}) },
           },
         },
       }),
