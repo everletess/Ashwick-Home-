@@ -53,8 +53,8 @@ export function MattressView({ initialColor, initialGift }: { initialColor?: str
 
   const sel = colorById(color);
   const sz = sizeById(size);
-  // The color's own shots, then the construction. The winter bedrooms (lib/holiday.ts) no longer lead here: they
-  // show the earlier tufting, and the gallery now matches the real mattress (Tessa, Dec 14).
+  // The color's own shots, then the construction. The winter bedrooms (lib/holiday.ts) don't lead here: the gallery
+  // opens on each colour's own photos of the real mattress (Tessa, Dec 14).
   const gallery: { photo: PhotoKey; alt: string }[] = [
     ...sel.photos.map((photo) => ({ photo, alt: sel.alt })),
     ...(sel.layers ? [{ photo: sel.layers, alt: `${sel.alt}: the layers inside, numbered from the topper to the cover` }] : []),

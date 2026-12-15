@@ -330,7 +330,7 @@ export function PillowMaterials({ fill, heading = true }: { fill?: string; headi
 const STEPS: { title: string; photo: PhotoKey; alt: string }[] = [
   { title: "Grown", photo: "materials-sheep", alt: "Sheep grazing on a green pasture" },
   { title: "Cleaned & carded", photo: "materials-wool", alt: "Raw cream wool, pulled apart" },
-  { title: "Filled by hand", photo: "workshop-mattress", alt: "A craftsperson working by hand in the Ashwick workshop" },
+  { title: "Filled by hand", photo: "workshop-mattress", alt: "Hand-tied wool rosettes on a finished Ashbury in the workshop" },
   { title: "To your door in 1–2 days", photo: "pillow-stack-ledge", alt: "Four finished Ashwick pillows stacked on a travertine ledge" },
 ];
 
