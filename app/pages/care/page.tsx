@@ -8,7 +8,7 @@ import { WARRANTY_PATH } from "@/lib/trade-terms";
 export const metadata: Metadata = {
   alternates: { canonical: "/pages/care" },
   title: "Care",
-  description: "Caring for your Ashbury mattress, topper and Ashwick furniture: wood, linen, wool upholstery and natural-fill cushions.",
+  description: "Caring for your Ashbury mattress and Ashwick furniture: wood, linen, wool upholstery and natural-fill cushions.",
 };
 
 const email = <a href={`mailto:${STUDIO_EMAIL}`} className="inl">{STUDIO_EMAIL}</a>;
@@ -18,7 +18,7 @@ function List({ items, ordered }: { items: string[]; ordered?: boolean }) {
   return <L className="body terms-list">{items.map((t) => <li key={t}>{t}</li>)}</L>;
 }
 
-// Mattress and topper care repeat the mattress page's Care rows (app/products/luxury-organic-mattress/page.tsx).
+// Mattress care repeats the mattress page's Care rows (app/products/luxury-organic-mattress/page.tsx).
 export default function CarePage() {
   return (
     <InfoPage eyebrow="Help" title="Care" intro="Natural materials, looked after simply, last for years.">
@@ -28,12 +28,9 @@ export default function CarePage() {
         </p>
         <p className="body">Wool and horsehair gently settle to you over the first months. This is normal.</p>
       </Block>
-      <Block title="The topper">
-        <p className="body">Rotate regularly and air when you can. Do not machine wash. Spot clean only; use a professional cleaner for deeper care. Store flat if removed.</p>
-      </Block>
       <Block title="Foundation and sheets">
         <p className="body">
-          The {MATTRESS.shortName} needs a firm, flat base that lets it breathe: a solid platform, or slats no more than 3&quot; apart. For Queen, King and Cal King, choose a base with a center support rail and legs. Avoid old box springs and placing it directly on the floor for long periods. Use deep-pocket sheets: 15&quot;+ pocket depth with the topper, 12&quot;+ without.{" "}
+          The {MATTRESS.shortName} needs a firm, flat base that lets it breathe: a solid platform, or slats no more than 3&quot; apart. For Queen, King and Cal King, choose a base with a center support rail and legs. Avoid old box springs and placing it directly on the floor for long periods. Use deep-pocket sheets with 15&quot;+ pocket depth.{" "}
           <Link href={MATTRESS_PATH} className="inl">Mattress details</Link>
         </p>
       </Block>

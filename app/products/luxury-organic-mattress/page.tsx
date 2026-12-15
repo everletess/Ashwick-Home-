@@ -18,7 +18,7 @@ const M = MATTRESS;
 
 export const metadata: Metadata = {
   title: "The Ashbury Organic Mattress — Horsehair, Wool & Organic Cotton",
-  description: `A natural, organic mattress handmade in the USA from Living Wool, Swedish horsehair and GOTS-certified organic cotton. Hand-tufted, made in color, ${M.mattressHeight} mattress with ${M.topperHeight} topper included. From $3,800. White glove delivery $200. ${M.guaranteeNights}-night guarantee (${M.guaranteeMinNights}-night minimum).`,
+  description: `A natural, organic mattress handmade in the USA from Living Wool, Swedish horsehair and GOTS-certified organic cotton. Hand-tufted, made in color, ${M.combinedHeight} with a ${M.pillowTopHeight} pillow top sewn to the base. From $3,800. White glove delivery $200. ${M.guaranteeNights}-night guarantee (${M.guaranteeMinNights}-night minimum).`,
   keywords: [
     "organic mattress", "natural mattress", "horsehair mattress", "wool mattress",
     "organic cotton mattress", "non-toxic mattress", "GOTS certified mattress",
@@ -114,7 +114,7 @@ export default function MattressPage() {
           </tbody>
         </table>
         <p className="body small">
-          Mattress {M.mattressHeight}, topper {M.topperHeight}, combined {M.combinedHeight}. Deep-pocket sheets recommended: 15&quot;+ pocket depth with the topper, 12&quot;+ without.
+          {M.combinedHeight} in total: a {M.pillowTopHeight} pillow top sewn to a {M.baseHeight} base, as one mattress. Deep-pocket sheets recommended: 15&quot;+ pocket depth.
         </p>
       </>,
     ],
@@ -141,12 +141,6 @@ export default function MattressPage() {
       "Care — mattress",
       <p className="body small" key="cm">
         Single-sided; no flipping needed. Rotate 180° every 3–6 months. Air it occasionally by removing the bedding for an hour. Spot clean only; do not saturate. Use a professional cleaner for deeper care. We recommend a breathable mattress protector.
-      </p>,
-    ],
-    [
-      "Care — topper",
-      <p className="body small" key="ct">
-        Rotate regularly and air when you can. Do not machine wash. Spot clean only; use a professional cleaner for deeper care. Store flat if removed.
       </p>,
     ],
     [

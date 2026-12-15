@@ -75,7 +75,6 @@ export default function TermsPage() {
           "We'll collect it from your home at no cost to you, and refund the full purchase price to your original payment method.",
           "The mattress must be clean and free of stains and damage. We recommend a breathable mattress protector from the first night.",
           "The guarantee covers standard sizes only. Custom sizes are final sale.",
-          "The mattress and topper are sold as one system and are returned together.",
           "Returned mattresses are donated, never resold as new.",
         ]} />
         <P><strong>Free comfort exchange.</strong> During your trial, after at least 30 nights, you may exchange your Ashbury once for the other feel (Soft or Firm), in the same size, at no cost. We&apos;ll pick up your original mattress and deliver the new one free of charge. Exchanged mattresses keep the remaining nights of the original trial.</P>

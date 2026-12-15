@@ -57,12 +57,12 @@ export default function InsideTheAshburyPage() {
 
       <section className="sec linen" id="hand-tufting">
         <div className="wrap proc">
-          <div className="proc-v mat-portrait"><Photo src="materials-rosettes" label="Hand-tied wool rosettes on the Ashbury topper" sizes={HALF} /></div>
+          <div className="proc-v mat-portrait"><Photo src="materials-rosettes" label="Hand-tied wool rosettes on the Ashbury pillow top" sizes={HALF} /></div>
           <div className="proc-t">
             <div className="eyebrow">Craft</div>
             <h2 className="proc-h">Held together by hand.</h2>
             <p className="body">
-              Natural materials can&apos;t be poured into a mold. Wool is layered evenly, horsehair opened and blended, and then every Ashbury topper is hand-tufted: the layers are drawn through with a needle and held with a rosette of wool, so they stay in place without glue. The rosettes on the surface are the mark of the work inside. Over it all goes a super soft 100% organic cotton twill cover, colored with GOTS-approved plant dyes.
+              Natural materials can&apos;t be poured into a mold. Wool is layered evenly, horsehair opened and blended, and then every Ashbury pillow top is hand-tufted: the layers are drawn through with a needle and held with a rosette of wool, so they stay in place without glue. The rosettes on the surface are the mark of the work inside. Over it all goes a super soft 100% organic cotton twill cover, colored with GOTS-approved plant dyes.
             </p>
           </div>
         </div>
@@ -71,11 +71,11 @@ export default function InsideTheAshburyPage() {
       <section className="sec">
         <div className="wrap proc">
           <div className="proc-v">
-            <Photo src="mattress-layers" label="The Ashbury's layers stacked: the tufted topper folded back over wool and horsehair, then cotton, Living Wool, pocket coils, a base of coconut coir and agave, cotton, wool and the cotton twill base" sizes={HALF} />
+            <Photo src="mattress-layers" label="The Ashbury's layers opened up: the hand-tufted pillow top of wool and horsehair, then cotton, Living Wool, pocket coils, a base of coconut coir and agave, cotton, wool and the cotton twill base" sizes={HALF} />
           </div>
           <div className="proc-t">
             <h2 className="proc-h">Thirteen inches, layer by layer.</h2>
-            <p className="body">A {M.mattressHeight} mattress and a {M.topperHeight} topper, made as one system.</p>
+            <p className="body">A {M.baseHeight} base and a {M.pillowTopHeight} hand-tufted pillow top, sewn together as one mattress.</p>
             <Layers />
           </div>
         </div>
@@ -141,7 +141,7 @@ export default function InsideTheAshburyPage() {
           </div>
           <Accordion
             items={[
-              ["What is Living Wool?", <p className="body small" key="1">Our name for the organic wool from Lanas Trinidad in Uruguay that forms the comfort layers of the Ashbury topper.</p>],
+              ["What is Living Wool?", <p className="body small" key="1">Our name for the organic wool from Lanas Trinidad in Uruguay that forms the comfort layers of the Ashbury pillow top.</p>],
               ["Is the horsehair ethically sourced?", <p className="body small" key="2">Yes. It comes from tail clippings in Sweden. No horse is harmed.</p>],
               ["Why no foam?", <p className="body small" key="3">Natural fibers let air move, manage moisture and recover their shape. We&apos;d rather build a mattress that settles in over time than one engineered to feel soft on day one.</p>],
               ["How is it fire-safe without chemical flame retardants?", <p className="body small" key="4">Wool is naturally flame-resistant, so it does the work chemical treatments do in many mattresses. The Ashbury meets US federal flammability standards.</p>],
