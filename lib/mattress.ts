@@ -26,7 +26,7 @@ export const MATTRESS = {
   type: "Mattress",
   vendor: "Ashwick Home",
 
-  /** Prices include the 3" topper and shipping. */
+  /** Prices include the sewn-on 3" pillow top and shipping. */
   sizes: [
     { id: "twin-xl", label: "Twin XL", dims: '38" × 80"', price: 3800 },
     { id: "full", label: "Full", dims: '54" × 75"', price: 4200 },
@@ -73,8 +73,9 @@ export const MATTRESS = {
   /** Nights a mattress must be slept on before a return can be requested. */
   guaranteeMinNights: 30,
   warranty: "Lifetime limited warranty",
-  mattressHeight: '10"',
-  topperHeight: '3"',
+  /** The pillow top is sewn to the base: one 13" mattress, not a separate topper (Tessa, Dec 14 2026). */
+  baseHeight: '10"',
+  pillowTopHeight: '3"',
   combinedHeight: '13"',
   customSize: "Custom sizes available. A surcharge applies; we'll quote it on request.",
   gotsManufacturer: "IDFL No. 32860",

@@ -178,7 +178,7 @@ import mattressCutawayFleece from "@/assets/photos/mattress-cutaway-fleece.jpg";
 import mattressCutawayFlint from "@/assets/photos/mattress-cutaway-flint.jpg";
 import mattressCutawayFlax from "@/assets/photos/mattress-cutaway-flax.jpg";
 import mattressCutawayMoss from "@/assets/photos/mattress-cutaway-moss.jpg";
-// "Naturally layered" labelled cutaways, one per color. -5 says "13 inches" (10" mattress + 3" topper, Dec 1 2026); earlier versions are kept, unused.
+// "Naturally layered" labelled cutaways, one per color. -5 says "13 inches" (10" base + 3" sewn-on pillow top, Dec 1 2026); earlier versions are kept, unused.
 import mattressLayersSorrel from "@/assets/photos/mattress-layers-sorrel-5.jpg";
 import mattressLayersFleece from "@/assets/photos/mattress-layers-fleece-5.jpg";
 import mattressLayersFlint from "@/assets/photos/mattress-layers-flint-5.jpg";

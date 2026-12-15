@@ -45,7 +45,7 @@ export function MattressCard({ custom }: { custom?: boolean }) {
         <span className="card-price">{custom ? <>From {fmt(from)}</> : <Price price={from} from />}</span>
       </div>
       <p className="card-line">{custom ? "Choose size, feel and color. Custom sizes on request." : "An all-natural mattress, hand-tufted and made in four colors."}</p>
-      <div className="card-meta">{M.type} · Made to order · {M.topperHeight} topper included</div>
+      <div className="card-meta">{M.type} · Made to order · {M.combinedHeight} with a hand-tufted pillow top</div>
     </Link>
   );
 }

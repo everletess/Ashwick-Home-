@@ -57,7 +57,7 @@ export function MattressView({ initialColor, initialGift }: { initialColor?: str
   // opens on each colour's own photos of the real mattress (Tessa, Dec 14).
   const gallery: { photo: PhotoKey; alt: string }[] = [
     ...sel.photos.map((photo) => ({ photo, alt: sel.alt })),
-    ...(sel.layers ? [{ photo: sel.layers, alt: `${sel.alt}: the layers inside, numbered from the topper to the cover` }] : []),
+    ...(sel.layers ? [{ photo: sel.layers, alt: `${sel.alt}: the layers inside, numbered from the pillow top to the cover` }] : []),
   ];
   // Horizontal swipe on the main image steps through the gallery on touch screens.
   const swipeX = useRef<number | null>(null);
@@ -186,7 +186,7 @@ export function MattressView({ initialColor, initialGift }: { initialColor?: str
           <strong>{M.guaranteeNights}-night trial</strong> with free pickup and a full refund, or a free exchange for the other feel. <strong>{M.warranty}.</strong> Or pay over time with Shop Pay Installments, subject to approval.
         </p>
         <p className="body">
-          An all-natural mattress made from nature&apos;s finest materials: organic Living Wool, organic cotton and Swedish horsehair, hand-tufted and made in color. A {M.mattressHeight} mattress with a {M.topperHeight} topper included: {M.combinedHeight} of natural fiber, with no foam and no chemical flame retardants.
+          An all-natural mattress made from nature&apos;s finest materials: organic Living Wool, organic cotton and Swedish horsehair, hand-tufted and made in color. A {M.combinedHeight} mattress with a {M.pillowTopHeight} pillow top sewn to the base: all natural fiber, with no foam and no chemical flame retardants.
         </p>
 
         <div className="choices" id={BUY_OPTIONS_ID}>

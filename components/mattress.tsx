@@ -24,11 +24,11 @@ export function Accordion({ items }: { items: [string, React.ReactNode][] }) {
   );
 }
 
-// The topper holds the hand-tufted comfort layers; the cotton twill cover wraps the whole mattress.
+// The pillow top (sewn to the base, one mattress) holds the hand-tufted comfort layers; the cotton twill cover wraps the whole mattress.
 // Each layer links to its entry on Inside the Ashbury (lib/materials.ts ASHBURY_GROUPS, ids are the anchors).
 // The core's organic wool has no entry of its own, so it goes to the wool entry, Living Wool.
 // Coconut coir and agave form the supportive base under the coils, in every size and feel.
-const TOPPER: [string, string][] = [
+const PILLOW_TOP: [string, string][] = [
   ["Cashmere (OEKO-TEX Standard 100)", "cashmere"],
   ["Living Wool (GOTS, OEKO-TEX)", "living-wool"],
   ["Swedish horsehair (OEKO-TEX)", "horsehair"],
@@ -47,16 +47,16 @@ const LayerLink = ({ label, id }: { label: string; id: string }) => (
   <li><Link href={`${ASHBURY_PATH}#${id}`} className="layer-link">{label}</Link></li>
 );
 
-/** Topper and mattress layer lists, with the cover across both. Each layer links to its material on Inside the Ashbury. */
+/** Pillow top and base layer lists, with the cover across both. Each layer links to its material on Inside the Ashbury. */
 export function Layers() {
   return (
     <div className="layers">
       <div>
-        <h3 className="layers-h">Topper — {M.topperHeight}</h3>
-        <ul className="layers-l">{TOPPER.map(([l, id]) => <LayerLink key={l} label={l} id={id} />)}</ul>
+        <h3 className="layers-h">Pillow top — {M.pillowTopHeight}</h3>
+        <ul className="layers-l">{PILLOW_TOP.map(([l, id]) => <LayerLink key={l} label={l} id={id} />)}</ul>
       </div>
       <div>
-        <h3 className="layers-h">Mattress — {M.mattressHeight}</h3>
+        <h3 className="layers-h">Base — {M.baseHeight}</h3>
         <ul className="layers-l">{CORE.map(([l, id], i) => <LayerLink key={i} label={l} id={id} />)}</ul>
       </div>
       <div className="layers-cover">
@@ -76,7 +76,7 @@ export function Construction() {
       <section className="sec">
         <div className="wrap proc">
           <div className="proc-v">
-            <Photo src="mattress-layers" label="The Ashbury's layers stacked: the tufted topper folded back over wool and horsehair, then cotton, Living Wool, pocket coils, a base of coconut coir and agave, cotton, wool and the cotton twill base" sizes="(max-width: 960px) 100vw, 50vw" />
+            <Photo src="mattress-layers" label="The Ashbury's layers opened up: the hand-tufted pillow top of wool and horsehair, then cotton, Living Wool, pocket coils, a base of coconut coir and agave, cotton, wool and the cotton twill base" sizes="(max-width: 960px) 100vw, 50vw" />
           </div>
           <div className="proc-t">
             <div className="eyebrow">Construction</div>
@@ -88,7 +88,7 @@ export function Construction() {
         <div className="wrap center-head">
           <h2 className="h2">No foam.</h2>
           <p className="body" style={{ marginTop: 24 }}>
-            No chemical flame retardants and no glue. The topper&apos;s layers are held in place by hand-tied wool rosettes.
+            No chemical flame retardants and no glue. The pillow top&apos;s layers are held in place by hand-tied wool rosettes.
           </p>
         </div>
       </section>
