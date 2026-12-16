@@ -119,6 +119,29 @@ export default function MattressPage() {
       </>,
     ],
     [
+      "How it's made",
+      <div key="how">
+        <p className="body small">
+          Every {M.shortName} is made by hand in the USA after you order. The {M.baseHeight} base is built up in layers around double-tempered steel pocket coils: organic cotton, Living Wool and organic wool, over a base of coconut coir and agave.
+        </p>
+        <p className="body small">
+          The {M.pillowTopHeight} pillow top is filled by hand with cashmere, Living Wool and Swedish horsehair, then hand-tufted. Each tuft is a wool rosette, tied by hand through the pillow top to hold its layers in place without glue. The pillow top is then sewn to the base, with piping along its top and bottom edges, so it reads as its own layer but is one {M.combinedHeight} mattress. A super soft organic cotton twill, plant-dyed in your color, covers it all.
+        </p>
+        <p className="body small">Made to order and ships within 3–4 days.</p>
+      </div>,
+    ],
+    [
+      "Handmade, so no two are alike",
+      <div key="var">
+        <p className="body small">
+          Because each {M.shortName} is made by hand from natural fibers, no two are exactly the same, and yours may differ a little from our photos. Expect small variations in where each wool rosette sits and how it&apos;s shaped, in the depth of the tufting, in the gentle rise and dip of the surface, and slightly in measurements. Plant-dyed cotton can vary slightly in shade from one dye batch to the next; <Link href="/pages/fabric-swatches?fabric=twill" className="ulink">order free swatches</Link> to see the color in person.
+        </p>
+        <p className="body small">
+          Wool and horsehair also settle and soften over the first weeks of sleep, so the top becomes a little softer and the tufting a little deeper. All of this is the character of a natural, handmade mattress, not a defect.
+        </p>
+      </div>,
+    ],
+    [
       "Foundation",
       <p className="body small" key="f">
         The Ashbury needs a firm, flat base that lets it breathe. Use a solid platform, or a slatted base with slats no more than 3&quot; apart. For Queen, King and Cal King, choose a base with a center support rail and legs. A rigid foundation (no springs) works too. It also works on an adjustable base. Avoid old box springs, which can sag and make the mattress uneven, and avoid placing it directly on the floor for long periods, since wool needs airflow underneath. A supportive base is a condition of the lifetime limited warranty.

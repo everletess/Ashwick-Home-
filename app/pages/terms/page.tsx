@@ -33,6 +33,7 @@ export default function TermsPage() {
       </Block>
       <Block title="2. Our pieces">
         <P>Every Ashwick piece is made by hand from natural materials such as wool, linen, cotton, horsehair and solid wood. Natural variation in grain, color, texture and weave is part of their character and isn&apos;t a defect. Colors can look different on screen than in person, so we recommend ordering <Link href="/pages/fabric-swatches" className="inl">fabric swatches</Link> before you choose.</P>
+        <P>The same is true of our mattresses. Each is tufted and finished by hand, so the placement and shape of the wool rosettes, the depth of the tufting, the surface and the measurements vary slightly from mattress to mattress and from product photos, and natural fill settles and softens with use. These variations aren&apos;t defects. Our warranty covers defects in materials and workmanship, as described in the <Link href="/pages/guarantee-warranty" className="inl">Guarantee &amp; warranty</Link>.</P>
         <P>We may update, change or discontinue any piece, fabric or finish at any time.</P>
       </Block>
       <Block title="3. Orders" id="orders">
