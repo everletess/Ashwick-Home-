@@ -24,6 +24,7 @@ import { track, trackThen } from "@/lib/pixel";
 import { trackAddedToCart } from "@/lib/subscribe";
 import { attributionAttributes } from "@/lib/attribution";
 import { GIVE_ASHBURY } from "@/lib/give-ashbury";
+import { ASHBURY_PATH } from "@/lib/materials";
 
 const M = MATTRESS;
 
@@ -186,7 +187,11 @@ export function MattressView({ initialColor, initialGift }: { initialColor?: str
           <strong>{M.guaranteeNights}-night trial</strong> with free pickup and a full refund, or a free exchange for the other feel. <strong>{M.warranty}.</strong> Or pay over time with Shop Pay Installments, subject to approval.
         </p>
         <p className="body">
-          An all-natural mattress made from nature&apos;s finest materials: organic Living Wool, organic cotton and Swedish horsehair, hand-tufted and made in color. A {M.combinedHeight} mattress with a {M.pillowTopHeight} pillow top sewn to the base: all natural fiber, with no foam and no chemical flame retardants.
+          An all-natural mattress made from nature&apos;s finest materials: organic Living Wool, organic cotton and Swedish horsehair, hand-tufted with wool rosettes and made in color. A {M.combinedHeight} mattress with a {M.pillowTopHeight} pillow top sewn to the base: all natural fiber, with no foam and no chemical flame retardants.
+        </p>
+        <p className="fine handmade-note">
+          Made by hand from natural fibers, so every {M.shortName} is a little different: the placement of the wool rosettes, the depth of the tufting and the plant-dyed shade vary slightly from piece to piece and from our photos.{" "}
+          <Link href={`${ASHBURY_PATH}#hand-tufting`} className="ulink">How it&apos;s made</Link>
         </p>
 
         <div className="choices" id={BUY_OPTIONS_ID}>

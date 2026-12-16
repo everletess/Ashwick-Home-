@@ -62,7 +62,10 @@ export default function InsideTheAshburyPage() {
             <div className="eyebrow">Craft</div>
             <h2 className="proc-h">Held together by hand.</h2>
             <p className="body">
-              Natural materials can&apos;t be poured into a mold. Wool is layered evenly, horsehair opened and blended, and then every Ashbury pillow top is hand-tufted: the layers are drawn through with a needle and held with a rosette of wool, so they stay in place without glue. The rosettes on the surface are the mark of the work inside. Over it all goes a super soft 100% organic cotton twill cover, colored with GOTS-approved plant dyes.
+              Natural materials can&apos;t be poured into a mold. Wool is layered evenly, horsehair opened and blended, and then every Ashbury pillow top is hand-tufted: the layers are drawn through with a needle and held with a hand-tied wool rosette, so they stay in place without glue. The rosettes on the surface are the mark of the work inside. Over it all goes a super soft 100% organic cotton twill cover, colored with GOTS-approved plant dyes.
+            </p>
+            <p className="body" style={{ marginTop: 16 }}>
+              Because every rosette is tied by hand, no two Ashburys are exactly alike. The rosettes sit a little differently, the tufting dips a little more or less, measurements vary slightly, and plant-dyed color can shift a touch from one dye batch to the next. Wool and horsehair also settle and soften over the first weeks of sleep. That&apos;s the work of hands and natural fiber, not a flaw.
             </p>
           </div>
         </div>

@@ -2577,3 +2577,6 @@ button.chip{cursor:pointer}
 }
 @media (prefers-reduced-motion:reduce){.ssb-video{display:none}.ssb-media{background:url(/video/see-space-loop.jpg) center/cover}}
 .he-see{margin:0}.he-see .ulink{margin-top:14px}
+
+/* Handmade/natural-variation line under the mattress description (Dec 16). */
+.handmade-note { margin-top: 10px; }
