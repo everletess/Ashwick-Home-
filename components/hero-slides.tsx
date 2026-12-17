@@ -18,7 +18,7 @@ export function HeroSlides() {
   if (!ready) return null;
   return (
     <>
-      <Photo src="mattress-meadow" label="A cutaway of the Ashbury in Sorrel in a meadow, showing the wool, horsehair and pocket coils inside" className="hero-img hero-slide hero-slide-2" fill />
+      <Photo src="mattress-meadow" label="The Ashbury in Sorrel on a low walnut bed in a calm bedroom with tall steel windows" className="hero-img hero-slide hero-slide-2" fill />
       <Photo src="hero-bedroom" label="A sunlit bedroom with an upholstered bed in rust linen bedding and a pair of textured cream wingback chairs" className="hero-img hero-slide hero-slide-3" fill />
     </>
   );

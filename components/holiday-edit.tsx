@@ -25,7 +25,7 @@ import { BUNDLE, BUNDLE_PILLOWS, SALE, SLEEP_SUITE, giftActive, giftLine, countd
 /** The page's photographs: Tessa's (05/11), except the Gifts band, a stand-in for now. */
 export const HOLIDAY_PHOTOS: Record<"hero" | "suite" | "bestFriends" | "gifts", { photo: PhotoKey; alt: string }> = {
   hero: { photo: "holiday-hero", alt: "The Marlowe Sofa in white linen on its fluted oak plinth, in a sunlit living room with a marble fireplace and a travertine coffee table" },
-  suite: { photo: "holiday-suite", alt: "The Ashbury in Sorrel made up with matching pillows and a throw, in a winter bedroom with a wreath in the window" },
+  suite: { photo: "holiday-suite", alt: "The Ashbury in Sorrel with matching pillows and a folded cream throw, in a winter bedroom with a small Christmas tree" },
   bestFriends: { photo: "holiday-best-friends", alt: "The Ashbury in Flint with a matching Ashbury Dog Bed beside it, a dog asleep on it by a frosty window" },
   gifts: { photo: "holiday-gifts-tree", alt: "Ashwick pillows and a Sorrel dog bed under a lit Christmas tree, among gifts tied with burgundy ribbon" },
 };

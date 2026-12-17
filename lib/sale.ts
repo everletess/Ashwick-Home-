@@ -183,7 +183,7 @@ export const SLEEP_SUITE: { name: string; path: string; photo: PhotoKey; alt: st
   name: "The Complete Sleep Suite",
   path: "/bundles/sleep-suite",
   photo: "sleep-suite-hero",
-  alt: "A terracotta Ashbury mattress on an oak bed frame with two matching pillows and a folded cream mattress cover on a wooden stool",
+  alt: "The Ashbury in Sorrel on a low walnut bed with two matching pillows and a folded cream mattress protector on an oak bench",
 };
 
 /** Every bundle, by the value its lines carry in the `_Bundle` attribute. */

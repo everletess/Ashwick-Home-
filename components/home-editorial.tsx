@@ -22,7 +22,7 @@ import { POR_LABEL, usePriceOnRequest } from "@/components/price-on-request";
 
 const ROOMS: { name: string; href: string; photo: PhotoKey; alt: string; pos?: "right" }[] = [
   { name: "Living Room", href: "/collections/sofas", photo: "hero", alt: "The Cotswold sofa and chair beside a lit fireplace in a sunlit living room" },
-  { name: "Bedroom", href: "/collections/bedroom", photo: "mattress-room-flint-clean", alt: "The Ashbury in Flint on a light oak bed in a sunlit bedroom" },
+  { name: "Bedroom", href: "/collections/bedroom", photo: "mattress-room-flint-clean", alt: "The Ashbury in Flint on a low walnut bed in a calm, sunlit bedroom" },
   { name: "Bespoke", href: "/pages/bespoke", photo: "bespoke-hero", alt: "A hand sketching a sofa beside fabric and wood samples", pos: "right" },
   { name: "Gifts", href: "/black-friday#gifts", photo: "pillow-stack-meadow", alt: "A stack of four Ashwick pillows in a sunlit meadow" },
 ];
@@ -163,7 +163,7 @@ export function Bedroom() {
     <section className="he he-sage he-bed" aria-labelledby="he-bed-h">
       <div className="he-bed-img">
         {MATTRESS.colors.map((c) => (
-          <Photo key={c.id} src={room(c.id) ?? c.photos[0]} label={winter ? `${MATTRESS.title} in ${c.label}, made up with matching pillows and a throw, in a winter bedroom with a wreath in the window` : `${MATTRESS.title} in ${c.label} on a light oak bed in a sunlit bedroom`} className={c.id === color ? "on" : undefined} fill sizes="(max-width: 860px) 100vw, 55vw" />
+          <Photo key={c.id} src={room(c.id) ?? c.photos[0]} label={winter ? `${MATTRESS.title} in ${c.label}, with matching pillows and a folded cream throw, in a winter bedroom with a small Christmas tree` : `${MATTRESS.title} in ${c.label} on a light oak bed in a sunlit bedroom`} className={c.id === color ? "on" : undefined} fill sizes="(max-width: 860px) 100vw, 55vw" />
         ))}
       </div>
       <div className="he-bed-t">
