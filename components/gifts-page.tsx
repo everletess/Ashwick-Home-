@@ -51,7 +51,7 @@ export function GiveAshburyFeature() {
   return (
     <section className="hx-deal hx-oat hx-mirror" id="give-the-ashbury" aria-labelledby="gx-give-h">
       <div className="hx-deal-img">
-        <Photo src="holiday-suite" label="The Ashbury made up in a winter bedroom with a wreath in the window" fill sizes="(max-width: 860px) 100vw, 55vw" />
+        <Photo src="holiday-suite" label="The Ashbury in Sorrel in a calm winter bedroom with a small Christmas tree and a wreath in the window" fill sizes="(max-width: 860px) 100vw, 55vw" />
       </div>
       <div className="hx-deal-t">
         <p className="hx-no"><em>New</em> · {GIVE_ASHBURY.name}</p>

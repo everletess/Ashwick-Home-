@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     siteName: "Ashwick Home",
     title: `${G.name} — Ashwick Home`,
     description: "A gift box by Christmas. Their Ashbury, made for them in January.",
-    images: [{ url: PHOTOS["holiday-suite"].src, alt: "The Ashbury made up in a winter bedroom with a wreath in the window" }],
+    images: [{ url: PHOTOS["holiday-suite"].src, alt: "The Ashbury in Sorrel in a calm winter bedroom with a small Christmas tree and a wreath in the window" }],
   },
 };
 
@@ -42,7 +42,7 @@ export default async function GiveTheAshburyPage() {
     <main className="hx gx give">
       <section className="hx-deal hx-oat" aria-labelledby="give-h">
         <div className="hx-deal-img">
-          <Photo src="holiday-suite" label="The Ashbury made up in a winter bedroom with a wreath in the window" fill preload sizes="(max-width: 860px) 100vw, 55vw" />
+          <Photo src="holiday-suite" label="The Ashbury in Sorrel in a calm winter bedroom with a small Christmas tree and a wreath in the window" fill preload sizes="(max-width: 860px) 100vw, 55vw" />
         </div>
         <div className="hx-deal-t">
           <p className="hx-no"><em>The gift</em> · {M.title}</p>

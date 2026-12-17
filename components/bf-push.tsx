@@ -53,7 +53,7 @@ export function IncIcon({ k }: { k: "mattress" | "pillows" | "protector" | "glov
 /* ---------- 1b · Hero: full-bleed photo, words over it ---------- */
 
 /** A clean photo (no words in the image): the Ashbury in Sorrel on the light oak base, with two pillows and a throw. */
-export const SUITE_HERO: { photo: PhotoKey; alt: string } = { photo: "mattress-mocha-bedroom", alt: "The Ashbury in Sorrel on a light oak bed, made up with two pillows and a cream throw, in a sunlit bedroom" };
+export const SUITE_HERO: { photo: PhotoKey; alt: string } = { photo: "mattress-mocha-bedroom", alt: "The Ashbury in Sorrel on a low walnut bed with two matching pillows, in a sunlit bedroom with steel-framed windows" };
 
 /**
  * The sale hero, laid out like a brand campaign (Tessa, 05/11: "we are an organic furniture brand"): the home leads, the

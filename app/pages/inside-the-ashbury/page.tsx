@@ -35,7 +35,7 @@ export default function InsideTheAshburyPage() {
     <main>
       <PageHero
         photo="mattress-meadow"
-        alt="A cutaway of the Ashbury in Sorrel in a meadow, showing the wool, horsehair and pocket coils inside"
+        alt="The Ashbury in Sorrel on a low walnut bed in a calm bedroom with tall steel windows"
         eyebrow={`${M.title} · ${M.collection}`}
         title="Inside the Ashbury."
         body="An all-natural mattress made from nature's finest materials: Living Wool, Swedish horsehair and organic cotton, hand-tufted and made in color."
