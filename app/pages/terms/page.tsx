@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Block, InfoPage } from "@/components/info-page";
 import { STUDIO_EMAIL, STUDIO_PHONE, STUDIO_PHONE_HREF } from "@/lib/site";
+import { DOG_BEDS_FOR_SALE } from "@/lib/dog-bed";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/pages/terms" },
@@ -50,7 +51,7 @@ export default function TermsPage() {
           <><strong>Furniture as designed:</strong> ships within 3–4 weeks of your order.</>,
           <><strong>Customized furniture:</strong> ships within 8–12 weeks of your order.</>,
           <><strong>The Ashbury mattress:</strong> ships within 3–4 days of your order.</>,
-          <><strong>Dog beds:</strong> usually ship within 3–4 business days of your order. Business days exclude weekends and the holidays our workshop is closed.</>,
+          ...(DOG_BEDS_FOR_SALE ? [<><strong>Dog beds:</strong> usually ship within 3–4 business days of your order. Business days exclude weekends and the holidays our workshop is closed.</>] : []),
           <><strong>Bespoke commissions:</strong> timeline confirmed with your quote.</>,
         ]} />
         <P>These are estimates. We&apos;ll keep you updated if anything changes.</P>
@@ -62,7 +63,7 @@ export default function TermsPage() {
       <Block title="7. Returns" id="returns">
         <P><strong>The Ashbury mattress:</strong> standard sizes are covered by our 100-night guarantee (Section 8).</P>
         <P><strong>Pillows:</strong> can be returned within <strong>14 days</strong> of delivery. An unused pillow is refunded in full to your original payment method. A used pillow carries a <strong>15% restocking fee</strong>. Email {email} with your order number to arrange a return before sending anything back.</P>
-        <P><strong>The Ashbury Dog Bed:</strong> can be returned within <strong>14 days</strong> of delivery, unused. Email us to arrange the return. Returned dog beds are donated, never resold as new. The dog bed carries a 1-year warranty against defects in materials and workmanship.</P>
+        {DOG_BEDS_FOR_SALE && <P><strong>The Ashbury Dog Bed:</strong> can be returned within <strong>14 days</strong> of delivery, unused. Email us to arrange the return. Returned dog beds are donated, never resold as new. The dog bed carries a 1-year warranty against defects in materials and workmanship.</P>}
         <P><strong>Furniture as designed:</strong> every piece is made to order. Pieces ordered as designed, without customization, can be returned within <strong>14 days</strong> of delivery. They must be in their original, unused condition. Refunds are reduced by the return shipping cost and a <strong>15% restocking fee</strong>. Email us to arrange a return before sending anything back.</P>
         <P>Return shipping is paid by the customer, except during the Ashbury 100-night trial, where pickup is free.</P>
         <P><strong>Final sale, with no returns unless they arrive damaged:</strong></P>

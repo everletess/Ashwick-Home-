@@ -6,13 +6,14 @@ import { HolidayLine } from "@/components/holiday-line";
 import { SeeSpaceStrip } from "@/components/see-space-band";
 import { FilterSort } from "@/components/filter-sort";
 import { GROUP_ORDER, SECTION_LABEL, TABS, itemsFor, type CatalogItem } from "@/lib/catalog";
+import { DOG_BEDS_FOR_SALE } from "@/lib/dog-bed";
 
 type Props = { params: Promise<{ handle: string }> };
 
 const META: Record<string, { title: string; description: string }> = {
   all: { title: "Shop all", description: "Bundles, the Ashbury mattress, pillows, sofas and chairs. Everything handmade to order in the USA." },
   bedroom: { title: "For the bedroom", description: "The Ashbury, pillows and bundles, handmade to order in the USA." },
-  bundles: { title: "Bundles", description: "The Complete Sleep Suite and the Best Friends Bundle." },
+  bundles: { title: "Bundles", description: DOG_BEDS_FOR_SALE ? "The Complete Sleep Suite and the Best Friends Bundle." : "The Complete Sleep Suite, the Ashbury with its bedding." },
   sofas: { title: "Sofas", description: "Organic sofas and a loveseat in linen, wool and cotton on solid hardwood frames, each made to order by hand in the USA." },
   chairs: { title: "Chairs", description: "Organic lounge chairs and an ottoman in linen, wool and cotton on solid hardwood frames, each made to order by hand in the USA." },
   mattress: { title: "Mattress", description: "The Ashbury: an all-natural mattress, hand-tufted and made in color." },

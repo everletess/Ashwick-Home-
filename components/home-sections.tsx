@@ -25,7 +25,7 @@ export function CategoryRail() {
     { name: "The Ashbury", href: MATTRESS_PATH, photo: "mattress-room-flint", alt: "The Ashbury mattress in Flint on a low walnut bed in a calm, sunlit bedroom" },
     ...(SALE.active || !DOG_BEDS_FOR_SALE ? [{ name: "Sleep Suite", href: SLEEP_SUITE.path, photo: "mattress-room-fleece" as PhotoKey, alt: "The Ashbury in Fleece on a low walnut bed with two matching pillows" }] : []),
     { name: "Pillows", href: PILLOW_PATH, photo: "pillow-covers", alt: "Two cream pillows on a travertine ledge beside a stack of removable covers in Sorrel, Fleece, Flint and Flax" },
-    { name: "Dog Beds", href: "/collections/dog-beds", photo: "dog-bed-sorrel-card", alt: "The Ashbury Dog Bed in Sorrel" },
+    ...(DOG_BEDS_FOR_SALE ? [{ name: "Dog Beds", href: "/collections/dog-beds", photo: "dog-bed-sorrel-card" as PhotoKey, alt: "The Ashbury Dog Bed in Sorrel" }] : []),
     ...(SALE.active ? [{ name: "Gifts under $300", href: SALE.path + "#gifts", photo: "pillow-stack-ledge" as PhotoKey, alt: "A stack of Ashwick pillows on a stone ledge" }] : [{ name: "Bespoke", href: "/pages/bespoke", photo: "bespoke-hero" as PhotoKey, alt: "Ashwick Bespoke" }]),
   ];
   const tiles = all.filter((t) => !hideDogBedHref(t.href));
