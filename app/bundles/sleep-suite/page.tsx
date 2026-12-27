@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { SleepSuiteBuilder } from "@/components/bundle-view";
 import { Reviews } from "@/components/reviews";
-import { SALE, SLEEP_SUITE } from "@/lib/sale";
+import { SLEEP_SUITE } from "@/lib/sale";
 
 export const metadata: Metadata = {
   title: SLEEP_SUITE.name,
@@ -11,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function SleepSuitePage() {
-  if (!SALE.active) notFound();
+  // Year-round at regular prices (Tessa, Dec 27 2026); the sale discount applies only while SALE is active.
   return (
     <main>
       <SleepSuiteBuilder />
