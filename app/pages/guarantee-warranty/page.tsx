@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Accordion, Columns } from "@/components/mattress";
 import { MATTRESS, MATTRESS_PATH } from "@/lib/mattress";
 import { WARRANTY_PATH } from "@/lib/trade-terms";
+import { DOG_BEDS_FOR_SALE } from "@/lib/dog-bed";
 
 const M = MATTRESS;
 
@@ -138,7 +139,7 @@ export default function GuaranteePage() {
               ["What if my mattress arrives damaged?", <p className="body small" key="2">Contact us within 5 business days of delivery, with photos, and we&apos;ll replace it.</p>],
               [M.exchangeQ, <p className="body small" key="x">{M.exchangeA} The exchanged mattress keeps the remaining nights of your original trial.</p>],
               ["Can I choose between soft and firm?", <p className="body small" key="3">Yes. The {M.shortName} comes in soft and firm. If you&apos;re unsure, our team can help you choose before you order.</p>],
-              ["What about the Ashbury Dog Bed?", <p className="body small" key="dog">The Ashbury Dog Bed has a 14-day return window for unused beds (return shipping paid by the customer) and a 1-year warranty against defects in materials and workmanship. It is not covered by the 100-night mattress guarantee or the lifetime warranty. Returned dog beds are donated, never resold as new. Email hello@ashwickhome.com with your order number to start a return or claim.</p>],
+              ...(DOG_BEDS_FOR_SALE ? [["What about the Ashbury Dog Bed?", <p className="body small" key="dog">The Ashbury Dog Bed has a 14-day return window for unused beds (return shipping paid by the customer) and a 1-year warranty against defects in materials and workmanship. It is not covered by the 100-night mattress guarantee or the lifetime warranty. Returned dog beds are donated, never resold as new. Email hello@ashwickhome.com with your order number to start a return or claim.</p>]] as [string, React.ReactNode][] : []),
               [
                 "Do furniture pieces have the same guarantee?",
                 <p className="body small" key="4">

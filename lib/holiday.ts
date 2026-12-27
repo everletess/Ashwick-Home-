@@ -12,7 +12,9 @@ export const holidayActive = (now = Date.now()) => HOLIDAY.enabled && now < Date
 /** The homepage hero, holiday and year-round. */
 export const homeHeroPhoto = (): { photo: PhotoKey; alt: string; holiday?: true } =>
   holidayActive()
-    ? { photo: "holiday-living-room", holiday: true, alt: "The Marlowe Sofa and Marlowe Chair in cream on fluted oak plinths, a dog asleep on an Ashwick dog bed, beside a lit Christmas tree and a fireplace hung with stockings" }
+    ? DOG_BEDS_FOR_SALE
+      ? { photo: "holiday-living-room", holiday: true, alt: "The Marlowe Sofa and Marlowe Chair in cream on fluted oak plinths, a dog asleep on an Ashwick dog bed, beside a lit Christmas tree and a fireplace hung with stockings" }
+      : { photo: "holiday-marlowe-dusk", holiday: true, alt: "The Marlowe Sofa in cream on a fluted oak plinth at dusk, candles on a stone table and snow falling past the window" }
     : { photo: "hero-family", alt: "A mother and daughter reading on the Cotswold sofa beside the Cotswold chair, a spaniel asleep beside them, in a sunlit living room" };
 
 /** The winter bedroom by mattress color id (natural = Fleece, dove = Flint, safari = Flax, mocha = Sorrel). */
